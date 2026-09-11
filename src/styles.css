@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/* shadcn-style design tokens, consumed by the UI kit in src/components/ui. */
+@theme {
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(221 83% 53%);
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(221 83% 53%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+  --color-accent: hsl(220 14% 96%);
+  --color-accent-foreground: hsl(222 47% 11%);
+  --color-destructive: hsl(0 72% 51%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --radius: 0.5rem;
+}
+
+:root {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* ── Cost grid ───────────────────────────────────────────────────────────────
+   AG Grid's own look is configured with the theming API in CostGrid.tsx; these
+   are the classes the grid's cellClass/getRowClass hooks apply. */
+
+/* Section rows read heavier than the rows beneath them. */
+.cm-group-0 {
+  font-weight: 600;
+  background: hsl(220 14% 96%);
+}
+
+/* Drop-this-benchmark control in a column header: quiet until you go for it. */
+.cm-header-btn {
+  display: inline-grid;
+  place-items: center;
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  color: var(--color-muted-foreground);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+.cm-header-btn:hover,
+.cm-header-btn:focus-visible {
+  opacity: 1;
+  background: hsl(220 14% 90%);
+  color: var(--color-foreground);
+}
+
+/* The cost model's own columns, tinted to separate them from the comparables. */
+.cm-col-model {
+  background: hsl(221 83% 98%);
+}
+
+/* On a group row the group shading wins, so the bands read as continuous. */
+.cm-group-0 .cm-col-model {
+  background: hsl(220 14% 96%);
+}

@@ -1,0 +1,3002 @@
+{
+  "use_groups": [
+    {
+      "id": 1,
+      "name": "Apartments"
+    },
+    {
+      "id": 2,
+      "name": "Retail"
+    },
+    {
+      "id": 3,
+      "name": "Parking"
+    },
+    {
+      "id": 4,
+      "name": "Amenity"
+    }
+  ],
+  "sort_fields": [
+    {
+      "key": "bid_package",
+      "name": "Bid Package",
+      "is_default": true,
+      "position": 1
+    },
+    {
+      "key": "uf1",
+      "name": "UniFormat Level 1 (UF1)",
+      "is_default": false,
+      "position": 2
+    },
+    {
+      "key": "mf1",
+      "name": "MasterFormat Level 1 (MF1)",
+      "is_default": false,
+      "position": 3
+    }
+  ],
+  "sort_codes": [
+    {
+      "id": "a85f5632-002f-4b79-9f00-4dd1d23998f1",
+      "sort_field_id": "bid_package",
+      "key": "0001",
+      "description": "Allowances"
+    },
+    {
+      "id": "3a33aa0f-3c71-4a14-824a-2fd0080b6b08",
+      "sort_field_id": "bid_package",
+      "key": "0011",
+      "description": "General Conditions"
+    },
+    {
+      "id": "aec1bf9b-7c84-4b02-bf6f-a4754074fdc2",
+      "sort_field_id": "bid_package",
+      "key": "0240",
+      "description": "Demolition"
+    },
+    {
+      "id": "7e120349-5a0d-4241-9ca9-6da3cab4da80",
+      "sort_field_id": "bid_package",
+      "key": "0330",
+      "description": "Concrete"
+    },
+    {
+      "id": "25d418cb-fd84-4afd-9c8e-ed6893214bad",
+      "sort_field_id": "bid_package",
+      "key": "0331",
+      "description": "Concrete Reinforcement"
+    },
+    {
+      "id": "cbeb621c-63f8-4c91-a607-5dd2c81728ad",
+      "sort_field_id": "bid_package",
+      "key": "0340",
+      "description": "Precast Garage"
+    },
+    {
+      "id": "d8fb475d-2fd4-44a1-b4fd-5b924a031fd1",
+      "sort_field_id": "bid_package",
+      "key": "0420",
+      "description": "Masonry"
+    },
+    {
+      "id": "6903fa00-932f-4337-8fd2-df640245ba6b",
+      "sort_field_id": "bid_package",
+      "key": "0442",
+      "description": "Exterior Stone"
+    },
+    {
+      "id": "16a9ad50-35be-4203-a785-caafdc6e979c",
+      "sort_field_id": "bid_package",
+      "key": "0510",
+      "description": "Structural Steel"
+    },
+    {
+      "id": "f19a7ebd-9f70-41c8-a2b0-e10673cfffef",
+      "sort_field_id": "bid_package",
+      "key": "0550",
+      "description": "Misc Metals"
+    },
+    {
+      "id": "9bae3314-842f-4de0-b950-427af735d016",
+      "sort_field_id": "bid_package",
+      "key": "0560",
+      "description": "Metal Stairs"
+    },
+    {
+      "id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e",
+      "sort_field_id": "bid_package",
+      "key": "0610",
+      "description": "Rough Carpentry"
+    },
+    {
+      "id": "d1e2e919-d505-4c31-9768-a383748e4436",
+      "sort_field_id": "bid_package",
+      "key": "0620",
+      "description": "Finish Carpentry"
+    },
+    {
+      "id": "094ad141-ae1e-4672-b1b5-79c01a369cb5",
+      "sort_field_id": "bid_package",
+      "key": "0640",
+      "description": "Architectural Millwork"
+    },
+    {
+      "id": "9e53bf4a-ab39-42f3-9696-8642cc8774b2",
+      "sort_field_id": "bid_package",
+      "key": "0710",
+      "description": "Waterproofing"
+    },
+    {
+      "id": "d1165f1d-2617-4402-a56c-d7360220d88e",
+      "sort_field_id": "bid_package",
+      "key": "0721",
+      "description": "Insulation"
+    },
+    {
+      "id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2",
+      "sort_field_id": "bid_package",
+      "key": "0740",
+      "description": "Roofing"
+    },
+    {
+      "id": "f83c035f-1b8e-46d9-be46-cc3c606e014d",
+      "sort_field_id": "bid_package",
+      "key": "0810",
+      "description": "Doors, Frames & Hardware"
+    },
+    {
+      "id": "482a164f-f717-4067-a7e7-f1c588bf75fe",
+      "sort_field_id": "bid_package",
+      "key": "0840",
+      "description": "Storefront"
+    },
+    {
+      "id": "d3d4412d-a7fe-4cfc-b16e-02f12b9be20b",
+      "sort_field_id": "bid_package",
+      "key": "0844",
+      "description": "Windows & Curtainwall"
+    },
+    {
+      "id": "9a6943ba-962b-41f6-a228-d50006340401",
+      "sort_field_id": "bid_package",
+      "key": "0910",
+      "description": "Interior Finish Allowances"
+    },
+    {
+      "id": "98297bb6-2858-4755-9c09-0ed936424c41",
+      "sort_field_id": "bid_package",
+      "key": "0920",
+      "description": "Drywall"
+    },
+    {
+      "id": "25e2bdff-bc32-417b-83a2-fc66ff7b9bd0",
+      "sort_field_id": "bid_package",
+      "key": "0930",
+      "description": "Tile"
+    },
+    {
+      "id": "3e1aa809-a2d3-4a68-ba73-747c6d007163",
+      "sort_field_id": "bid_package",
+      "key": "0965",
+      "description": "Resilient Flooring"
+    },
+    {
+      "id": "ac18f6b5-c8c1-4a94-bc79-2eb7fa1e6a5b",
+      "sort_field_id": "bid_package",
+      "key": "0968",
+      "description": "Carpet"
+    },
+    {
+      "id": "0d5e04d0-c766-462b-9d4d-6be857f1886e",
+      "sort_field_id": "bid_package",
+      "key": "0990",
+      "description": "Painting & Wallcovering"
+    },
+    {
+      "id": "1aafe6d6-1b08-4910-9eb4-5fb913d308ca",
+      "sort_field_id": "bid_package",
+      "key": "1000",
+      "description": "Specialties"
+    },
+    {
+      "id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b",
+      "sort_field_id": "bid_package",
+      "key": "1100",
+      "description": "Misc Equipment"
+    },
+    {
+      "id": "fef9a481-3d25-4550-88ac-84cec77edf1f",
+      "sort_field_id": "bid_package",
+      "key": "1250",
+      "description": "FF&E"
+    },
+    {
+      "id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6",
+      "sort_field_id": "bid_package",
+      "key": "1420",
+      "description": "Elevators & Escalators"
+    },
+    {
+      "id": "7734fb87-e593-426d-93a9-b05379ecd127",
+      "sort_field_id": "bid_package",
+      "key": "2110",
+      "description": "Fire Protection"
+    },
+    {
+      "id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d",
+      "sort_field_id": "bid_package",
+      "key": "2210",
+      "description": "Plumbing"
+    },
+    {
+      "id": "8e7f1a10-2480-43f4-b77a-a19062c5770b",
+      "sort_field_id": "bid_package",
+      "key": "2300",
+      "description": "Mechanical (Plumbing, HVAC & Controls)"
+    },
+    {
+      "id": "bf337e30-fc0e-40c5-9bfb-065484912f3d",
+      "sort_field_id": "bid_package",
+      "key": "2310",
+      "description": "HVAC"
+    },
+    {
+      "id": "f871db91-af99-434c-84f8-bd1b91e54084",
+      "sort_field_id": "bid_package",
+      "key": "2610",
+      "description": "Electrical"
+    },
+    {
+      "id": "0b56f05d-44a6-420e-a240-acf70faf0593",
+      "sort_field_id": "bid_package",
+      "key": "2620",
+      "description": "Light Fixtures"
+    },
+    {
+      "id": "48babe93-0b96-449c-a074-66db652bb0cc",
+      "sort_field_id": "bid_package",
+      "key": "3100",
+      "description": "Sitework & Utilities"
+    },
+    {
+      "id": "42f09409-a956-4bfa-90fd-6746d418c520",
+      "sort_field_id": "bid_package",
+      "key": "3110",
+      "description": "Earthwork"
+    },
+    {
+      "id": "6b31cacc-fda7-4f0a-8eb7-fe656485249b",
+      "sort_field_id": "bid_package",
+      "key": "3210",
+      "description": "Paving"
+    },
+    {
+      "id": "9850ef41-557b-43d1-8262-ef5007c8f828",
+      "sort_field_id": "bid_package",
+      "key": "3290",
+      "description": "Landscape/Hardscape"
+    },
+    {
+      "id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+      "sort_field_id": "uf1",
+      "key": "A",
+      "description": "Substructure"
+    },
+    {
+      "id": "e571893b-2305-572b-9d45-ec40c0df639e",
+      "sort_field_id": "uf1",
+      "key": "B",
+      "description": "Shell"
+    },
+    {
+      "id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+      "sort_field_id": "uf1",
+      "key": "C",
+      "description": "Interiors"
+    },
+    {
+      "id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+      "sort_field_id": "uf1",
+      "key": "D",
+      "description": "Services"
+    },
+    {
+      "id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+      "sort_field_id": "uf1",
+      "key": "E",
+      "description": "Equipment And Furnishings"
+    },
+    {
+      "id": "f47aae2b-87c2-5c87-8c77-6986b6ec0b42",
+      "sort_field_id": "uf1",
+      "key": "F",
+      "description": "Special Construction And Demolition"
+    },
+    {
+      "id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+      "sort_field_id": "uf1",
+      "key": "G",
+      "description": "Sitework"
+    },
+    {
+      "id": "7f95d6b8-b046-5691-a624-dd3deeead5fa",
+      "sort_field_id": "uf1",
+      "key": "Z",
+      "description": "General"
+    },
+    {
+      "id": "68c50b59-0005-5c4e-9e3e-6b2a3272bf15",
+      "sort_field_id": "mf1",
+      "key": "01 00 00",
+      "description": "General Requirements"
+    },
+    {
+      "id": "33f1aac8-16e9-5b88-a3f8-0fc33d2b45a5",
+      "sort_field_id": "mf1",
+      "key": "02 00 00",
+      "description": "Existing Conditions"
+    },
+    {
+      "id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+      "sort_field_id": "mf1",
+      "key": "03 00 00",
+      "description": "Concrete"
+    },
+    {
+      "id": "cfe98f21-1d10-51af-b222-a720e92c1d8c",
+      "sort_field_id": "mf1",
+      "key": "04 00 00",
+      "description": "Masonry"
+    },
+    {
+      "id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+      "sort_field_id": "mf1",
+      "key": "05 00 00",
+      "description": "Metals"
+    },
+    {
+      "id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+      "sort_field_id": "mf1",
+      "key": "06 00 00",
+      "description": "Wood, Plastics, and Composites"
+    },
+    {
+      "id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+      "sort_field_id": "mf1",
+      "key": "07 00 00",
+      "description": "Thermal and Moisture Protection"
+    },
+    {
+      "id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+      "sort_field_id": "mf1",
+      "key": "08 00 00",
+      "description": "Openings"
+    },
+    {
+      "id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+      "sort_field_id": "mf1",
+      "key": "09 00 00",
+      "description": "Finishes"
+    },
+    {
+      "id": "1d55437b-da61-5547-870b-c8cb3a56d37e",
+      "sort_field_id": "mf1",
+      "key": "10 00 00",
+      "description": "Specialties"
+    },
+    {
+      "id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+      "sort_field_id": "mf1",
+      "key": "11 00 00",
+      "description": "Equipment"
+    },
+    {
+      "id": "5a5ef2bc-49b5-5433-a617-ee35bdfc1a95",
+      "sort_field_id": "mf1",
+      "key": "12 00 00",
+      "description": "Furnishings"
+    },
+    {
+      "id": "c9d28bb5-0a23-5291-a477-6c1eebea0c00",
+      "sort_field_id": "mf1",
+      "key": "13 00 00",
+      "description": "Special Construction"
+    },
+    {
+      "id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+      "sort_field_id": "mf1",
+      "key": "14 00 00",
+      "description": "Conveying Equipment"
+    },
+    {
+      "id": "34de1f18-652e-55d3-9d66-c722392a28c7",
+      "sort_field_id": "mf1",
+      "key": "20 00 00",
+      "description": "General MEP"
+    },
+    {
+      "id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+      "sort_field_id": "mf1",
+      "key": "21 00 00",
+      "description": "Fire Suppression"
+    },
+    {
+      "id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+      "sort_field_id": "mf1",
+      "key": "22 00 00",
+      "description": "Plumbing"
+    },
+    {
+      "id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+      "sort_field_id": "mf1",
+      "key": "23 00 00",
+      "description": "Heating, Ventilating, and Air Conditioning"
+    },
+    {
+      "id": "057795f4-9f05-5e77-80fe-7a720a08bf9e",
+      "sort_field_id": "mf1",
+      "key": "25 00 00",
+      "description": "Integrated Automation"
+    },
+    {
+      "id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+      "sort_field_id": "mf1",
+      "key": "26 00 00",
+      "description": "Electrical"
+    },
+    {
+      "id": "5b96621c-bc8a-5b42-a07e-24d34e2b4890",
+      "sort_field_id": "mf1",
+      "key": "27 00 00",
+      "description": "Communications"
+    },
+    {
+      "id": "81959354-4f95-5bb6-b602-ea761147e540",
+      "sort_field_id": "mf1",
+      "key": "28 00 00",
+      "description": "Electronic Safety and Security"
+    },
+    {
+      "id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+      "sort_field_id": "mf1",
+      "key": "31 00 00",
+      "description": "Earthwork"
+    },
+    {
+      "id": "7da67fb6-9f79-555e-8a10-db1b2766f027",
+      "sort_field_id": "mf1",
+      "key": "32 00 00",
+      "description": "Exterior Improvements"
+    },
+    {
+      "id": "4a17962a-88fc-52b1-b51b-4620f3b7a1ff",
+      "sort_field_id": "mf1",
+      "key": "33 00 00",
+      "description": "Utilities"
+    },
+    {
+      "id": "ada33458-82a9-5269-8c9f-7b9f83f3d45a",
+      "sort_field_id": "mf1",
+      "key": "34 00 00",
+      "description": "Transportation"
+    },
+    {
+      "id": "8b599934-5517-5d64-b743-e3d07d5208a4",
+      "sort_field_id": "mf1",
+      "key": "35 00 00",
+      "description": "Waterway and Marine Construction"
+    },
+    {
+      "id": "aa07496e-cde3-5dac-8973-2ac200ecb716",
+      "sort_field_id": "mf1",
+      "key": "40 00 00",
+      "description": "Process Integration"
+    },
+    {
+      "id": "f64ce703-cdf5-5412-81f8-7702c80d3801",
+      "sort_field_id": "mf1",
+      "key": "41 00 00",
+      "description": "Material Processing and Handling Equipment"
+    },
+    {
+      "id": "189e9e23-6961-5f58-80e9-603e9b8b58c5",
+      "sort_field_id": "mf1",
+      "key": "42 00 00",
+      "description": "Process Heating, Cooling, and Drying Equipment"
+    },
+    {
+      "id": "ef7bb3d0-2464-5083-b076-21d6d53873d6",
+      "sort_field_id": "mf1",
+      "key": "43 00 00",
+      "description": "Process Gas and Liquid Handling, Purification, and Storage Equipment"
+    },
+    {
+      "id": "44ef6548-4725-547f-b50d-077cebe01962",
+      "sort_field_id": "mf1",
+      "key": "44 00 00",
+      "description": "Pollution and Waste Control Equipment"
+    },
+    {
+      "id": "5b10084d-5710-5f55-8488-3b66c8fb3352",
+      "sort_field_id": "mf1",
+      "key": "45 00 00",
+      "description": "Industry-Specific Manufacturing Equipment"
+    },
+    {
+      "id": "850fbf25-3719-5b5e-968d-b7efbe7e7ff7",
+      "sort_field_id": "mf1",
+      "key": "46 00 00",
+      "description": "Water and Wastewater Equipment"
+    },
+    {
+      "id": "36313820-db4b-5ac8-8e05-6ff8fc9de9ba",
+      "sort_field_id": "mf1",
+      "key": "48 00 00",
+      "description": "Electrical Power Generation"
+    }
+  ],
+  "benchmarked_estimates": [
+    {
+      "id": 1,
+      "name": "Parkline Apartments",
+      "location": "Denver, CO",
+      "date_completed": "2023-09-14T00:00:00.000Z",
+      "line_items": [
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 1,
+          "total": 379340,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 2,
+          "total": 190660,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 1,
+          "total": 813918,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 2,
+          "total": 409082,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 1,
+          "total": 503125,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 2,
+          "total": 252875,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 1,
+          "total": 1395573,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 2,
+          "total": 701427,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 1,
+          "total": 345399,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 2,
+          "total": 173601,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 1,
+          "total": 1881395,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 2,
+          "total": 945605,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 1,
+          "total": 477836,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 2,
+          "total": 240164,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 1,
+          "total": 741377,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 2,
+          "total": 372623,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 1,
+          "total": 1205237,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 2,
+          "total": 605763,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 1,
+          "total": 1408883,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 2,
+          "total": 708117,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 1,
+          "total": 338744,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 2,
+          "total": 170256,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 1,
+          "total": 325434,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 2,
+          "total": 163566,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 1,
+          "total": 1279109,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 2,
+          "total": 642891,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 1,
+          "total": 1118056,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 2,
+          "total": 561944,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 1,
+          "total": 322106,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 2,
+          "total": 161894,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 1,
+          "total": 1381597,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 2,
+          "total": 694403,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 1,
+          "total": 276852,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 2,
+          "total": 139148,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 3,
+          "total": 244000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 3,
+          "total": 437000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 3,
+          "total": 588000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 3,
+          "total": 1371000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 3,
+          "total": 216000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 3,
+          "total": 239000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 3,
+          "total": 132000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 3,
+          "total": 131000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 3,
+          "total": 84000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 3,
+          "total": 161000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 3,
+          "total": 346000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "General Conditions & Insurance",
+          "use_group_instance_id": null,
+          "total": 1769000,
+          "uf1_id": "7f95d6b8-b046-5691-a624-dd3deeead5fa",
+          "mf1_id": "68c50b59-0005-5c4e-9e3e-6b2a3272bf15",
+          "bid_package_id": "3a33aa0f-3c71-4a14-824a-2fd0080b6b08"
+        }
+      ],
+      "use_group_instances": [
+        {
+          "id": 1,
+          "use_group_id": 1,
+          "name": "Luxury Apts",
+          "sqft": 50000
+        },
+        {
+          "id": 2,
+          "use_group_id": 1,
+          "name": "Affordable Units",
+          "sqft": 34000
+        },
+        {
+          "id": 3,
+          "use_group_id": 3,
+          "name": "Structured Parking",
+          "sqft": 42000
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Market & 5th Mixed-Use",
+      "location": "Austin, TX",
+      "date_completed": "2022-04-05T00:00:00.000Z",
+      "line_items": [
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 4,
+          "total": 632000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 4,
+          "total": 1213000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 4,
+          "total": 837000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 4,
+          "total": 2324000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 4,
+          "total": 575000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 4,
+          "total": 3132000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 4,
+          "total": 796000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 4,
+          "total": 1233000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 4,
+          "total": 2006000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 4,
+          "total": 2101000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 4,
+          "total": 564000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 4,
+          "total": 542000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 4,
+          "total": 1906000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 4,
+          "total": 1860000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 4,
+          "total": 536000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 4,
+          "total": 2298000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 4,
+          "total": 461000,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 5,
+          "total": 102000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 5,
+          "total": 130000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 5,
+          "total": 116000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 5,
+          "total": 156000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 5,
+          "total": 96000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 5,
+          "total": 69000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 5,
+          "total": 122000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 5,
+          "total": 261000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 5,
+          "total": 91000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 5,
+          "total": 131000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 5,
+          "total": 97000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 5,
+          "total": 186000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 5,
+          "total": 56000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 5,
+          "total": 215000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 6,
+          "total": 254144,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 7,
+          "total": 55856,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 6,
+          "total": 406631,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 7,
+          "total": 89369,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 6,
+          "total": 611586,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 7,
+          "total": 134414,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 6,
+          "total": 1427306,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 7,
+          "total": 313694,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 6,
+          "total": 224631,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 7,
+          "total": 49369,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 6,
+          "total": 249225,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 7,
+          "total": 54775,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 6,
+          "total": 122973,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 7,
+          "total": 27027,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 6,
+          "total": 122153,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 7,
+          "total": 26847,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 6,
+          "total": 87721,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 7,
+          "total": 19279,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 6,
+          "total": 168063,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 7,
+          "total": 36937,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 6,
+          "total": 359901,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 7,
+          "total": 79099,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        }
+      ],
+      "use_group_instances": [
+        {
+          "id": 4,
+          "use_group_id": 1,
+          "name": "Market-Rate Apts",
+          "sqft": 96000
+        },
+        {
+          "id": 5,
+          "use_group_id": 2,
+          "name": "Ground-Floor Retail",
+          "sqft": 12000
+        },
+        {
+          "id": 6,
+          "use_group_id": 3,
+          "name": "Below-Grade Garage",
+          "sqft": 35000
+        },
+        {
+          "id": 7,
+          "use_group_id": 3,
+          "name": "Surface Parking",
+          "sqft": 20000
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Cordelia",
+      "location": "Seattle, WA",
+      "date_completed": "2024-06-20T00:00:00.000Z",
+      "line_items": [
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 8,
+          "total": 768090,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 9,
+          "total": 245910,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 8,
+          "total": 1474823,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 9,
+          "total": 472177,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 8,
+          "total": 1016545,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 9,
+          "total": 325455,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 8,
+          "total": 2823147,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 9,
+          "total": 903853,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 8,
+          "total": 625683,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 9,
+          "total": 200317,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 8,
+          "total": 3802575,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 9,
+          "total": 1217425,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 8,
+          "total": 967308,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 9,
+          "total": 309692,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 8,
+          "total": 1340749,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 9,
+          "total": 429251,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 8,
+          "total": 2436829,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 9,
+          "total": 780171,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 8,
+          "total": 2554240,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 9,
+          "total": 817760,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 8,
+          "total": 684009,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 9,
+          "total": 218991,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 8,
+          "total": 658254,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 9,
+          "total": 210746,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 8,
+          "total": 2317147,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 9,
+          "total": 741853,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 8,
+          "total": 2258820,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 9,
+          "total": 723180,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 8,
+          "total": 651437,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 9,
+          "total": 208563,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 8,
+          "total": 2501973,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 9,
+          "total": 801027,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 8,
+          "total": 559024,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 9,
+          "total": 178976,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 10,
+          "total": 407000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 10,
+          "total": 652000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 10,
+          "total": 978000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 10,
+          "total": 2285000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 10,
+          "total": 323000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 10,
+          "total": 399000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 10,
+          "total": 198000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 10,
+          "total": 196000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 10,
+          "total": 140000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 10,
+          "total": 269000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 10,
+          "total": 516000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 11,
+          "total": 61000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 11,
+          "total": 117000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 11,
+          "total": 84000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 11,
+          "total": 202000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 11,
+          "total": 68000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 11,
+          "total": 228000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 11,
+          "total": 100000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 11,
+          "total": 192000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 11,
+          "total": 267000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 11,
+          "total": 395000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 11,
+          "total": 191000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 11,
+          "total": 51000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 11,
+          "total": 235000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 11,
+          "total": 231000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 11,
+          "total": 60000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 11,
+          "total": 252000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 11,
+          "total": 145000,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "General Conditions & Insurance",
+          "use_group_instance_id": null,
+          "total": 3183000,
+          "uf1_id": "7f95d6b8-b046-5691-a624-dd3deeead5fa",
+          "mf1_id": "68c50b59-0005-5c4e-9e3e-6b2a3272bf15",
+          "bid_package_id": "3a33aa0f-3c71-4a14-824a-2fd0080b6b08"
+        }
+      ],
+      "use_group_instances": [
+        {
+          "id": 8,
+          "use_group_id": 1,
+          "name": "Tower Apts",
+          "sqft": 92000
+        },
+        {
+          "id": 9,
+          "use_group_id": 1,
+          "name": "Townhome Apts",
+          "sqft": 36000
+        },
+        {
+          "id": 10,
+          "use_group_id": 3,
+          "name": "Below-Grade Garage",
+          "sqft": 60000
+        },
+        {
+          "id": 11,
+          "use_group_id": 4,
+          "name": "Amenity Deck",
+          "sqft": 9000
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Gateway Student Housing",
+      "location": "Columbus, OH",
+      "date_completed": "2021-08-11T00:00:00.000Z",
+      "line_items": [
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 12,
+          "total": 930000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 12,
+          "total": 1788000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 12,
+          "total": 1103000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 12,
+          "total": 3421000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 12,
+          "total": 759000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 12,
+          "total": 4605000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 12,
+          "total": 1173000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 12,
+          "total": 1627000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 12,
+          "total": 2952000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 12,
+          "total": 3096000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 12,
+          "total": 743000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 12,
+          "total": 797000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 12,
+          "total": 2810000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 12,
+          "total": 2451000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 12,
+          "total": 789000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 12,
+          "total": 3034000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 12,
+          "total": 677000,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 13,
+          "total": 64000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 13,
+          "total": 82000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 13,
+          "total": 65000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 13,
+          "total": 98000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 13,
+          "total": 54000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 13,
+          "total": 43000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 13,
+          "total": 76000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 13,
+          "total": 147000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 13,
+          "total": 57000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 13,
+          "total": 83000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 13,
+          "total": 61000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 13,
+          "total": 105000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 13,
+          "total": 35000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 13,
+          "total": 121000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 14,
+          "total": 64000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 14,
+          "total": 123000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 14,
+          "total": 78000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 14,
+          "total": 211000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 14,
+          "total": 71000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 14,
+          "total": 238000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 14,
+          "total": 104000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 14,
+          "total": 200000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 14,
+          "total": 279000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 14,
+          "total": 413000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 14,
+          "total": 178000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 14,
+          "total": 53000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 14,
+          "total": 245000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 14,
+          "total": 216000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 14,
+          "total": 63000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 14,
+          "total": 263000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 14,
+          "total": 152000,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        }
+      ],
+      "use_group_instances": [
+        {
+          "id": 12,
+          "use_group_id": 1,
+          "name": "Student Apts",
+          "sqft": 150000
+        },
+        {
+          "id": 13,
+          "use_group_id": 2,
+          "name": "Ground-Floor Retail",
+          "sqft": 8000
+        },
+        {
+          "id": 14,
+          "use_group_id": 4,
+          "name": "Amenity & Study",
+          "sqft": 12000
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Harborview Tower",
+      "location": "San Francisco, CA",
+      "date_completed": "2024-11-08T00:00:00.000Z",
+      "line_items": [
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 15,
+          "total": 1678500,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 16,
+          "total": 559500,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 15,
+          "total": 3229500,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 16,
+          "total": 1076500,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 15,
+          "total": 1993500,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 16,
+          "total": 664500,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 15,
+          "total": 6175500,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 16,
+          "total": 2058500,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 15,
+          "total": 1370250,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 16,
+          "total": 456750,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 15,
+          "total": 7454250,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 16,
+          "total": 2484750,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 15,
+          "total": 2117250,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 16,
+          "total": 705750,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 15,
+          "total": 2939250,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 16,
+          "total": 979750,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 15,
+          "total": 4773000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 16,
+          "total": 1591000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 15,
+          "total": 5590500,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 16,
+          "total": 1863500,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 15,
+          "total": 1342500,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 16,
+          "total": 447500,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 15,
+          "total": 1438500,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 16,
+          "total": 479500,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 15,
+          "total": 5074500,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 16,
+          "total": 1691500,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 15,
+          "total": 4430250,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 16,
+          "total": 1476750,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 15,
+          "total": 1425000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 16,
+          "total": 475000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 15,
+          "total": 5481000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 16,
+          "total": 1827000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 15,
+          "total": 1096500,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 16,
+          "total": 365500,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 17,
+          "total": 206000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 17,
+          "total": 264000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 17,
+          "total": 211000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 17,
+          "total": 317000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 17,
+          "total": 174000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 17,
+          "total": 125000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 17,
+          "total": 246000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 17,
+          "total": 474000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 17,
+          "total": 165000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 17,
+          "total": 266000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 17,
+          "total": 198000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 17,
+          "total": 338000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 17,
+          "total": 113000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 17,
+          "total": 391000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 18,
+          "total": 639000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 18,
+          "total": 1025000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 18,
+          "total": 1378000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 18,
+          "total": 3589000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 18,
+          "total": 508000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 18,
+          "total": 627000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 18,
+          "total": 311000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 18,
+          "total": 308000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 18,
+          "total": 197000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 18,
+          "total": 422000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 18,
+          "total": 812000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Building sitework & utilities",
+          "use_group_instance_id": 19,
+          "total": 128000,
+          "uf1_id": "cff46291-6924-5305-b3f7-3cfaa2695458",
+          "mf1_id": "9b68eea7-6547-5304-aeb4-855aaa759dfa",
+          "bid_package_id": "48babe93-0b96-449c-a074-66db652bb0cc"
+        },
+        {
+          "description": "Foundations & pile caps",
+          "use_group_instance_id": 19,
+          "total": 246000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Slab on grade",
+          "use_group_instance_id": 19,
+          "total": 158000,
+          "uf1_id": "6861cec3-7b41-5225-87b8-ba3d583f45ed",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural concrete",
+          "use_group_instance_id": 19,
+          "total": 422000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "fc9159fa-1234-5bd2-9dac-598ae702d591",
+          "bid_package_id": "7e120349-5a0d-4241-9ca9-6da3cab4da80"
+        },
+        {
+          "description": "Structural & miscellaneous steel",
+          "use_group_instance_id": 19,
+          "total": 142000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "a721ed70-04ac-5382-b1bc-d9b10ce48b87",
+          "bid_package_id": "16a9ad50-35be-4203-a785-caafdc6e979c"
+        },
+        {
+          "description": "Wood framing & sheathing",
+          "use_group_instance_id": 19,
+          "total": 429000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Roofing & waterproofing",
+          "use_group_instance_id": 19,
+          "total": 209000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "609e50d7-12a0-5870-a298-7ede1aba44f0",
+          "bid_package_id": "352b2907-caa4-43b9-8ac4-cf5ca3a068b2"
+        },
+        {
+          "description": "Exterior windows & storefront",
+          "use_group_instance_id": 19,
+          "total": 402000,
+          "uf1_id": "e571893b-2305-572b-9d45-ec40c0df639e",
+          "mf1_id": "57379815-fcb4-523f-89c6-d632cfc9ab81",
+          "bid_package_id": "482a164f-f717-4067-a7e7-f1c588bf75fe"
+        },
+        {
+          "description": "Interior framing & drywall",
+          "use_group_instance_id": 19,
+          "total": 501000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "98297bb6-2858-4755-9c09-0ed936424c41"
+        },
+        {
+          "description": "Interior finishes",
+          "use_group_instance_id": 19,
+          "total": 828000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "0ac2149e-31aa-5591-ae81-357d0bbccd9b",
+          "bid_package_id": "9a6943ba-962b-41f6-a228-d50006340401"
+        },
+        {
+          "description": "Millwork & casework",
+          "use_group_instance_id": 19,
+          "total": 358000,
+          "uf1_id": "e742ebec-f4bc-559b-bb64-7ea62e9e391b",
+          "mf1_id": "378f8574-a2b5-5ae8-86ee-8a745a4fd218",
+          "bid_package_id": "bdf4f092-7d6e-4e1a-9cc4-4c52424fe39e"
+        },
+        {
+          "description": "Elevators",
+          "use_group_instance_id": 19,
+          "total": 107000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "b31387d0-bd6b-588b-a45f-3cf5145d335e",
+          "bid_package_id": "5e8c0d2b-1964-4f1f-88c8-675d26f51ac6"
+        },
+        {
+          "description": "Plumbing",
+          "use_group_instance_id": 19,
+          "total": 492000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "6be5dbee-11fe-5a09-a036-4fa0b29c1535",
+          "bid_package_id": "f3ad3eea-4ba8-4004-bbc3-aac6c2b8514d"
+        },
+        {
+          "description": "HVAC",
+          "use_group_instance_id": 19,
+          "total": 433000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "fcbd181e-c4d7-5473-8b0c-fbeaff00564b",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Fire protection",
+          "use_group_instance_id": 19,
+          "total": 127000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "9f596f31-c299-589a-9a5c-2781d3d2e663",
+          "bid_package_id": "8e7f1a10-2480-43f4-b77a-a19062c5770b"
+        },
+        {
+          "description": "Electrical & lighting",
+          "use_group_instance_id": 19,
+          "total": 528000,
+          "uf1_id": "c28d65ad-d863-5225-a3ef-54354506a2a9",
+          "mf1_id": "72396e3d-bf3d-5319-86b4-180cd1b6c9ea",
+          "bid_package_id": "f871db91-af99-434c-84f8-bd1b91e54084"
+        },
+        {
+          "description": "Appliances & equipment",
+          "use_group_instance_id": 19,
+          "total": 273000,
+          "uf1_id": "7be1a685-9199-50c8-8cc4-7bbab85af641",
+          "mf1_id": "d6e86326-d82b-509a-92c3-cf4a48bfb417",
+          "bid_package_id": "a04b5c6b-03d6-4bd8-b56e-9e719bfb0d8b"
+        },
+        {
+          "description": "General Conditions & Insurance",
+          "use_group_instance_id": null,
+          "total": 6713000,
+          "uf1_id": "7f95d6b8-b046-5691-a624-dd3deeead5fa",
+          "mf1_id": "68c50b59-0005-5c4e-9e3e-6b2a3272bf15",
+          "bid_package_id": "3a33aa0f-3c71-4a14-824a-2fd0080b6b08"
+        }
+      ],
+      "use_group_instances": [
+        {
+          "id": 15,
+          "use_group_id": 1,
+          "name": "Luxury Condos",
+          "sqft": 140000
+        },
+        {
+          "id": 16,
+          "use_group_id": 1,
+          "name": "Affordable Units",
+          "sqft": 70000
+        },
+        {
+          "id": 17,
+          "use_group_id": 2,
+          "name": "Ground-Floor Retail",
+          "sqft": 15000
+        },
+        {
+          "id": 18,
+          "use_group_id": 3,
+          "name": "Below-Grade Garage",
+          "sqft": 70000
+        },
+        {
+          "id": 19,
+          "use_group_id": 4,
+          "name": "Amenity Deck",
+          "sqft": 14000
+        }
+      ]
+    }
+  ]
+}
