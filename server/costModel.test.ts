@@ -65,7 +65,9 @@ function assertClose(actual: number | null, expected: number | null, tolerance: 
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} should be ≈ ${expected}`)
 }
 
-const TOLERANCE = 0.1
+// Floating-point noise only: the server must not round, or cents lost per row turn into
+// thousands of dollars once multiplied by a GSF.
+const TOLERANCE = 1e-9
 
 for (const groupBy of GROUPINGS) {
   test(`use group rows report cost ÷ square footage, grouped by ${groupBy}`, () => {

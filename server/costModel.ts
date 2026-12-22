@@ -2,6 +2,9 @@
 // shows. Deliberately a PURE function of the stored cost-model rows + the seeded
 // catalog, so the output is deterministic and reproducible: the same inputs always
 // yield the same numbers. Nothing here reads the clock, a random source, or the DB.
+//
+// Rates are carried at full precision and rounded only for display (fmtRate in
+// src/lib/utils.ts), so they still foot after being summed or multiplied by a GSF.
 
 import type { CostModelGrid, GridCell, GridColumn, GridRow } from '../shared/types'
 
@@ -16,9 +19,6 @@ type SortFieldKey = keyof typeof FIELD_TO_CODE_COLUMN
 
 /** The cost model's own column. Benchmark columns are keyed by estimate id. */
 const MODEL = 'model'
-
-/** Cost/GSF is money per square foot — kept (and compared) at cent precision. */
-const rate = (n: number) => Math.round(n * 100) / 100
 
 export interface InstanceRow {
   id: number
@@ -211,7 +211,7 @@ function leafCells(
     // A benchmark with no square footage in this use group has nothing to divide by,
     // and one that priced nothing under this code has nothing to divide — either way
     // it has no figure to compare, which is a blank cell rather than a $0.
-    cells[String(e.id)] = { costPerGsf: sqft && cost != null ? rate(cost / sqft) : null }
+    cells[String(e.id)] = { costPerGsf: sqft && cost != null ? cost / sqft : null }
   }
 
   // Averaged over the comparables that actually priced the row: a blank means "this
@@ -222,7 +222,7 @@ function leafCells(
     .map((e) => cells[String(e.id)].costPerGsf)
     .filter((v): v is number => v != null)
   cells[MODEL] = {
-    costPerGsf: values.length ? rate(values.reduce((sum, v) => sum + v, 0) / values.length) : null,
+    costPerGsf: values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : null,
   }
   return cells
 }
@@ -240,7 +240,7 @@ function summarize(children: GridRow[], columnKeys: string[]): Record<string, Gr
       .map((child) => child.cells[key]?.costPerGsf)
       .filter((v): v is number => v != null)
     cells[key] = {
-      costPerGsf: values.length ? rate(values.reduce((sum, v) => sum + v, 0)) : null,
+      costPerGsf: values.length ? values.reduce((sum, v) => sum + v, 0) : null,
     }
   }
   return cells
