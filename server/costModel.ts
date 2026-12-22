@@ -227,7 +227,12 @@ function leafCells(
   return cells
 }
 
-/** A group row's figure for each column, summarizing the rows beneath it. */
+/**
+ * A group row's figure for each column: the SUM of the rows beneath it. Every row in a
+ * use group is divided by the same square footage, so their Cost/GSFs add up — $10/SF of
+ * concrete plus $5/SF of steel is $15/SF of building. (Averaging them would answer
+ * "what does a typical bid package cost", and change with how finely you group.)
+ */
 function summarize(children: GridRow[], columnKeys: string[]): Record<string, GridCell> {
   const cells: Record<string, GridCell> = {}
   for (const key of columnKeys) {
@@ -235,9 +240,7 @@ function summarize(children: GridRow[], columnKeys: string[]): Record<string, Gr
       .map((child) => child.cells[key]?.costPerGsf)
       .filter((v): v is number => v != null)
     cells[key] = {
-      costPerGsf: values.length
-        ? rate(values.reduce((sum, v) => sum + v, 0) / values.length)
-        : null,
+      costPerGsf: values.length ? rate(values.reduce((sum, v) => sum + v, 0)) : null,
     }
   }
   return cells
