@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import * as schema from './schema'
 
@@ -48,6 +49,12 @@ export function seedBenchmarks(
   const data = JSON.parse(readFileSync(DATA_PATH, 'utf8')) as Dataset
 
   db.transaction((tx) => {
+    // Cost models point at catalog rows, which are about to be deleted and re-inserted
+    // under the same ids. Check foreign keys at commit instead of per statement, so a
+    // reload works while models exist — and still rolls back if the JSON has dropped
+    // something a model uses. (SQLite resets this pragma when the transaction ends.)
+    tx.run(sql`PRAGMA defer_foreign_keys = ON`)
+
     // Clear child → parent so foreign keys stay satisfied. Line items reference sort
     // codes, which reference sort fields, so they unwind in that order.
     tx.delete(schema.lineItems).run()
