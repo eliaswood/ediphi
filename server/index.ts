@@ -114,6 +114,7 @@ app.delete('/api/cost-models/:id', (c) => {
   const id = Number(c.req.param('id'))
   db.transaction((tx) => {
     tx.delete(s.costModelEstimates).where(eq(s.costModelEstimates.costModelId, id)).run()
+    tx.delete(s.costModelUseGroups).where(eq(s.costModelUseGroups.costModelId, id)).run()
     tx.delete(s.costModels).where(eq(s.costModels.id, id)).run()
   })
   return c.json({ ok: true })
@@ -150,6 +151,40 @@ app.delete('/api/cost-models/:id/estimates/:estimateId', (c) => {
   return respondWithGrid(c, id)
 })
 
+// ─── Use groups in a model ──────────────────────────────────────────────────
+app.patch('/api/cost-models/:id/use-groups/:useGroupId', async (c) => {
+  const costModelId = Number(c.req.param('id'))
+  const useGroupId = Number(c.req.param('useGroupId'))
+  const body = await c.req.json<{ included?: unknown; gsf?: unknown }>()
+
+  const patch: { included?: boolean; gsf?: number | null } = {}
+  if (body.included !== undefined) {
+    if (typeof body.included !== 'boolean')
+      return c.json({ error: 'included must be true or false' }, 400)
+    patch.included = body.included
+  }
+  if (body.gsf !== undefined) {
+    // Null clears it. Zero isn't a size: a use group the project lacks is left out instead.
+    if (body.gsf !== null && !(Number.isSafeInteger(body.gsf) && (body.gsf as number) > 0))
+      return c.json({ error: 'GSF must be a whole number above zero' }, 400)
+    patch.gsf = body.gsf as number | null
+  }
+
+  const model = db.select().from(s.costModels).where(eq(s.costModels.id, costModelId)).get()
+  const useGroup = db.select().from(s.useGroups).where(eq(s.useGroups.id, useGroupId)).get()
+  if (!model || !useGroup) return c.json({ error: 'not found' }, 404)
+
+  if (Object.keys(patch).length)
+    db.insert(s.costModelUseGroups)
+      .values({ costModelId, useGroupId, ...patch })
+      .onConflictDoUpdate({
+        target: [s.costModelUseGroups.costModelId, s.costModelUseGroups.useGroupId],
+        set: patch,
+      })
+      .run()
+  return respondWithGrid(c, costModelId)
+})
+
 /**
  * Loads everything one cost model needs and derives its grid. Every read AND write
  * endpoint answers with this, so the client always renders server-derived numbers
@@ -173,6 +208,11 @@ function computeGrid(id: number): CostModelGrid | null {
   return buildGrid({
     costModel,
     useGroups: db.select().from(s.useGroups).all(),
+    modelUseGroups: db
+      .select()
+      .from(s.costModelUseGroups)
+      .where(eq(s.costModelUseGroups.costModelId, id))
+      .all(),
     estimates: forEstimates(() =>
       db
         .select()

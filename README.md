@@ -50,7 +50,7 @@ send candidates: same contents, plus a fresh repo with a single "Initial state" 
 ```
 src/               React SPA
   routes/          File-based routes (TanStack Router regenerates routeTree.gen.ts)
-  components/      CostGrid, BenchmarkToggles, and a small shadcn/ui kit in ui/
+  components/      CostGrid, BenchmarkToggles, UseGroupPicker, and a small shadcn/ui kit in ui/
   lib/             api.ts (typed fetch wrapper), utils.ts (cn + formatters)
 server/            Hono API
   index.ts         Routes
@@ -95,16 +95,19 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 - **Server-side derivation** — `server/costModel.ts` turns the stored cost-model rows
   plus the seeded catalog into that grid. It's a pure function of its inputs, and every
   number in it (Cost/GSF, the model's average) is derived on read rather than stored.
-- **Cost-model tables** — `cost_models` and `cost_model_estimates` in
-  `server/schema.ts`, alongside the read-only catalog.
+- **Use groups and GSF** — `src/components/UseGroupPicker.tsx` chooses which use groups
+  the model covers (all of them to start with), and each use group's row takes the new
+  project's GSF. A use group that's left out keeps its GSF.
+- **Total** — the model's Cost/GSF × the use group's GSF, from the unrounded rate. It
+  stays a dash until there's a GSF and at least one benchmark to price from.
+- **Cost-model tables** — `cost_models`, `cost_model_estimates` and
+  `cost_model_use_groups` in `server/schema.ts`, alongside the read-only catalog.
 
-**Its numbers have not been checked against the brief.** It was written fast, and nobody
-has gone back through the product spec to confirm the grid reports what it should. Doing
-that check is part of the task. Note what you find.
+The grid's Cost/GSF, averages and Totals are tested in `server/costModel.test.ts` against
+figures worked out independently from `seed_data.json`.
 
-The rest of the Acceptance Criteria isn't built: per-use-group GSF and the Total that
-follows from it, choosing which use groups the model covers, grouping more than one
-level deep, cell overrides, footer summaries, and custom rows.
+The rest of the Acceptance Criteria isn't built: grouping more than one level deep, cell
+overrides, footer summaries, and custom rows.
 
 ## Where to start
 

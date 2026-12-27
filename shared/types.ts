@@ -10,6 +10,7 @@ export type {
   LineItem,
   CostModel,
   CostModelEstimate,
+  CostModelUseGroup,
 } from '../server/schema'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -76,7 +77,21 @@ export interface GridRow {
   /** Sort-code rows: the code's description ("Concrete"). */
   description: string | null
   cells: Record<string, GridCell>
+  /** The tenant use group this row sits in. */
+  useGroupId: number
+  /** Use group rows: the cost model's own GSF for it. Null on leaves, or until it's set. */
+  gsf: number | null
+  /** The model's Cost/GSF × its GSF for the use group. Null while either is missing. */
+  total: number | null
   children?: GridRow[]
+}
+
+/** A tenant use group as one cost model sees it. */
+export interface ModelUseGroup {
+  id: number
+  name: string
+  included: boolean
+  gsf: number | null
 }
 
 /** Everything the workspace needs to render one cost model. */
@@ -85,6 +100,8 @@ export interface CostModelGrid {
   name: string
   /** The sort field grouped below the use group level. */
   groupBy: string
+  /** Every tenant use group, including those the model leaves out. */
+  useGroups: ModelUseGroup[]
   columns: GridColumn[]
   rows: GridRow[]
 }

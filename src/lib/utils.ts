@@ -26,6 +26,17 @@ export const fmtInt = (n: number | null | undefined) =>
   n == null ? '—' : new Intl.NumberFormat('en-US').format(n)
 
 /**
+ * Square footage as typed: "50,000" → 50000, blank → null (clears it). Returns undefined
+ * for anything that isn't a whole number above zero.
+ */
+export const parseGsf = (text: string): number | null | undefined => {
+  const digits = text.replace(/[,\s]/g, '')
+  if (!digits) return null
+  const n = Number(digits)
+  return /^\d+$/.test(digits) && n > 0 && Number.isSafeInteger(n) ? n : undefined
+}
+
+/**
  * "Sep 2023" from a benchmark's ISO completion timestamp, read in UTC — the stamps
  * are UTC midnight, so reading them locally can slip the month backwards.
  */

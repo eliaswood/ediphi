@@ -5,6 +5,7 @@ import {
   ModuleRegistry,
   themeQuartz,
   type CellClassParams,
+  type CellEditRequestEvent,
   type CellKeyDownEvent,
   type ColDef,
   type ICellRendererParams,
@@ -12,7 +13,7 @@ import {
 } from 'ag-grid-community'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { CostModelGrid, GridCell, GridRow } from '../../shared/types'
-import { fmtInt, fmtMonthYear, fmtRate } from '../lib/utils'
+import { fmtInt, fmtMoney, fmtMonthYear, fmtRate } from '../lib/utils'
 
 ModuleRegistry.registerModules([AllCommunityModule])
 
@@ -26,6 +27,16 @@ const theme = themeQuartz.withParams({
   headerBackgroundColor: 'hsl(220 14% 98%)',
   oddRowBackgroundColor: 'hsl(220 14% 99.6%)',
 })
+
+/** Column id of the model's one editable column. */
+const GSF = 'gsf'
+
+/** Shared by the model's GSF and Total columns, matching its Cost/GSF column. */
+const modelColumn: ColDef<FlatRow> = {
+  type: 'rightAligned',
+  cellClass: (p: CellClassParams<FlatRow>) =>
+    `ag-right-aligned-cell tabular-nums cm-col-model${p.data?.kind === 'group' ? ' cm-group-0' : ''}`,
+}
 
 /**
  * A row as AG Grid sees it. Row grouping is an Enterprise feature, so we keep the
@@ -41,9 +52,19 @@ interface FlatRow {
   hasChildren: boolean
   collapsed: boolean
   cells: Record<string, GridCell>
+  useGroupId: number
+  gsf: number | null
+  total: number | null
 }
 
-export function CostGrid({ grid }: { grid: CostModelGrid }) {
+export function CostGrid({
+  grid,
+  onGsfChange,
+}: {
+  grid: CostModelGrid
+  /** Hands over the GSF as typed; the caller parses, saves and reports problems. */
+  onGsfChange: (useGroupId: number, text: string) => void
+}) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
 
   const rows = useMemo(() => flatten(grid.rows, collapsed), [grid.rows, collapsed])
@@ -109,12 +130,47 @@ export function CostGrid({ grid }: { grid: CostModelGrid }) {
                 .join(' · '),
         }
       }),
+      {
+        ...modelColumn,
+        colId: GSF,
+        headerName: 'GSF',
+        headerTooltip:
+          'The new project’s square footage for each use group. Type a number to set it.',
+        width: 130,
+        minWidth: 110,
+        // Square footage belongs to the use group, so only its row takes one.
+        editable: (p) => p.data?.kind === 'group',
+        singleClickEdit: true,
+        cellEditor: 'agTextCellEditor',
+        cellDataType: false,
+        cellRenderer: GsfCell,
+        valueGetter: (p) => p.data?.gsf ?? null,
+      },
+      {
+        ...modelColumn,
+        colId: 'total',
+        headerName: 'Total',
+        headerTooltip: 'Cost/GSF × the use group’s GSF. Set a GSF to see it.',
+        width: 150,
+        minWidth: 130,
+        valueGetter: (p) => p.data?.total ?? null,
+        valueFormatter: (p) => fmtMoney(p.value),
+      },
     ]
   }, [grid.columns])
+
+  // The grid never edits its own rows (readOnlyEdit): it asks, and the saved value comes
+  // back with the re-derived grid. A rejected edit therefore leaves the old number.
+  const onCellEditRequest = (e: CellEditRequestEvent<FlatRow>) => {
+    const text = String(e.newValue ?? '')
+    if (text !== String(e.oldValue ?? '')) onGsfChange(e.data.useGroupId, text)
+  }
 
   // Enter/Space on a group row expands or collapses it, so the grouping is reachable
   // without going back to the mouse.
   const onCellKeyDown = (e: CellKeyDownEvent<FlatRow>) => {
+    // In the GSF column those keys belong to editing.
+    if (e.column.getColId() === GSF) return
     const key = (e.event as KeyboardEvent).key
     if ((key === 'Enter' || key === ' ') && e.data?.hasChildren) {
       e.event?.preventDefault()
@@ -131,11 +187,24 @@ export function CostGrid({ grid }: { grid: CostModelGrid }) {
         getRowId={(p) => p.data.key}
         getRowClass={(p) => (p.data?.kind === 'group' ? 'cm-group-0' : '')}
         onCellKeyDown={onCellKeyDown}
+        readOnlyEdit
+        onCellEditRequest={onCellEditRequest}
+        stopEditingWhenCellsLoseFocus
         tooltipShowDelay={300}
-        overlayNoRowsTemplate="Nothing to compare yet — check a benchmark in the toolbar."
+        overlayNoRowsTemplate="No use groups in this cost model — pick some in the toolbar."
         defaultColDef={{ suppressMovable: true, resizable: true, sortable: false }}
       />
     </div>
+  )
+}
+
+/** The model's GSF, drawn as a field so it reads as editable even while empty. */
+function GsfCell({ data }: ICellRendererParams<FlatRow>) {
+  if (data?.kind !== 'group') return null
+  return (
+    <span className={data.gsf == null ? 'cm-gsf-field cm-gsf-empty' : 'cm-gsf-field'}>
+      {data.gsf == null ? 'Set GSF' : fmtInt(data.gsf)}
+    </span>
   )
 }
 
@@ -186,6 +255,9 @@ function flatten(rows: GridRow[], collapsed: Set<string>): FlatRow[] {
       hasChildren: !!row.children?.length,
       collapsed: isCollapsed,
       cells: row.cells,
+      useGroupId: row.useGroupId,
+      gsf: row.gsf,
+      total: row.total,
     })
     if (!isCollapsed) row.children?.forEach(walk)
   }
