@@ -31,10 +31,11 @@ function Workspace() {
   // Saves run one at a time, so quick successive edits can't have their answers arrive
   // out of order and leave an older grid on screen.
   const save = (write: () => Promise<CostModelGrid>) => {
+    // Cleared up front: once this save lands, the message may be about a newer edit.
+    setProblem(null)
     saves.current = saves.current.then(async () => {
       try {
         setGrid(await write())
-        setProblem(null)
       } catch (e) {
         setProblem(`That change wasn’t saved: ${e instanceof Error ? e.message : 'unknown error'}`)
       }
