@@ -2,6 +2,9 @@
 // shows. Deliberately a PURE function of the stored cost-model rows + the seeded
 // catalog, so the output is deterministic and reproducible: the same inputs always
 // yield the same numbers. Nothing here reads the clock, a random source, or the DB.
+//
+// Rates are carried at full precision and rounded only for display (fmtRate in
+// src/lib/utils.ts), so they still foot after being summed or multiplied by a GSF.
 
 import type { CostModelGrid, GridCell, GridColumn, GridRow } from '../shared/types'
 
@@ -16,9 +19,6 @@ type SortFieldKey = keyof typeof FIELD_TO_CODE_COLUMN
 
 /** The cost model's own column. Benchmark columns are keyed by estimate id. */
 const MODEL = 'model'
-
-/** Cost/GSF is money per square foot — kept (and compared) at cent precision. */
-const rate = (n: number) => Math.round(n * 100) / 100
 
 export interface InstanceRow {
   id: number
@@ -211,23 +211,30 @@ function leafCells(
     // A benchmark with no square footage in this use group has nothing to divide by,
     // and one that priced nothing under this code has nothing to divide — either way
     // it has no figure to compare, which is a blank cell rather than a $0.
-    cells[String(e.id)] = { costPerGsf: sqft && cost != null ? rate(cost / sqft) : null }
+    cells[String(e.id)] = { costPerGsf: sqft && cost != null ? cost / sqft : null }
   }
 
-  // Averaged over the comparables that actually priced the row: a blank means "this
-  // benchmark didn't carry this scope", so it sits the average out instead of pulling
-  // it toward zero. Worth a second look — whether a walk-up with no elevator line
-  // should drag the elevator average down is the estimator's call, not the grid's.
-  const values = estimates
-    .map((e) => cells[String(e.id)].costPerGsf)
-    .filter((v): v is number => v != null)
+  // Averaged over every comparable that carries this use group. One that priced nothing
+  // under this code shows a blank but counts as $0: it built the space without that
+  // scope. Skipping it instead would average each row over a different set of
+  // comparables, and the rows would add up to more than any of them cost. Comparables
+  // without the use group at all sit out.
+  const carriers = estimates.filter((e) => section.sqftByEstimate.get(e.id))
+  const rates = carriers.map((e) => cells[String(e.id)].costPerGsf)
   cells[MODEL] = {
-    costPerGsf: values.length ? rate(values.reduce((sum, v) => sum + v, 0) / values.length) : null,
+    costPerGsf: rates.some((r) => r != null)
+      ? rates.reduce<number>((sum, r) => sum + (r ?? 0), 0) / rates.length
+      : null,
   }
   return cells
 }
 
-/** A group row's figure for each column, summarizing the rows beneath it. */
+/**
+ * A group row's figure for each column: the SUM of the rows beneath it. Every row in a
+ * use group is divided by the same square footage, so their Cost/GSFs add up — $10/SF of
+ * concrete plus $5/SF of steel is $15/SF of building. (Averaging them would answer
+ * "what does a typical bid package cost", and change with how finely you group.)
+ */
 function summarize(children: GridRow[], columnKeys: string[]): Record<string, GridCell> {
   const cells: Record<string, GridCell> = {}
   for (const key of columnKeys) {
@@ -235,9 +242,7 @@ function summarize(children: GridRow[], columnKeys: string[]): Record<string, Gr
       .map((child) => child.cells[key]?.costPerGsf)
       .filter((v): v is number => v != null)
     cells[key] = {
-      costPerGsf: values.length
-        ? rate(values.reduce((sum, v) => sum + v, 0) / values.length)
-        : null,
+      costPerGsf: values.length ? values.reduce((sum, v) => sum + v, 0) : null,
     }
   }
   return cells

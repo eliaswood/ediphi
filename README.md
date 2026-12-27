@@ -38,6 +38,7 @@ both servers; `app.db` is created and seeded automatically on first run.
 | `npm run db:seed`   | Reloads the benchmark catalog from the JSON (clean refresh) |
 | `npm run build`     | Builds the SPA to `dist/`                                   |
 | `npm run typecheck` | Type-checks the client and server                           |
+| `npm test`          | Runs the server tests (Node's built-in runner)              |
 | `npm run db:reset`  | Deletes `app.db` so it's recreated + reseeded on next start |
 | `npm run zip`       | Packages the project up as `ediphi-takehome.zip`            |
 

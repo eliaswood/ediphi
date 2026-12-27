@@ -103,7 +103,7 @@ export function CostGrid({ grid }: { grid: CostModelGrid }) {
           ...rateColumn(col.key, isModel),
           headerName: isModel ? `${col.label} $/GSF` : col.label,
           headerTooltip: isModel
-            ? 'Averaged from the benchmarks to the left'
+            ? 'Averaged from the benchmarks to the left. A dash counts as $0 if that benchmark has the use group; otherwise it is left out.'
             : [col.location, fmtMonthYear(col.dateCompleted), `${fmtInt(col.gsf)} GSF`]
                 .filter(Boolean)
                 .join(' · '),
