@@ -78,8 +78,8 @@ for (const groupBy of GROUPINGS) {
       const rates = ids.map((id) => expectedRate(id, row.label))
       ids.forEach((id, i) => assertClose(row.cells[id].costPerGsf, rates[i], TOLERANCE))
 
-      // Every comparable in the seed prices every code it could, so the model's
-      // section figure is also the plain average of the comparables' section figures.
+      // The model's section figure is the plain average of the comparables' section
+      // figures, whichever sort field the rows beneath are grouped by.
       const present = rates.filter((r): r is number => r != null)
       const average = present.reduce((a, b) => a + b, 0) / present.length
       assertClose(row.cells.model.costPerGsf, average, TOLERANCE)
@@ -93,4 +93,53 @@ test('a benchmark without a use group is blank there, not $0', () => {
   assert.equal(retail.cells[1].costPerGsf, null)
   // …and it sits out of the average instead of dragging it toward zero.
   assert.equal(retail.cells.model.costPerGsf, retail.cells[2].costPerGsf)
+})
+
+test('a code one benchmark lacks stays blank there but averages in as $0', () => {
+  const estimate = (id: number) => ({
+    id,
+    name: `Estimate ${id}`,
+    location: null,
+    dateCompleted: null,
+  })
+  const instance = (id: number, useGroupId: number) => ({
+    id,
+    estimateId: id,
+    useGroupId,
+    name: 'Main',
+    sqft: 100,
+  })
+  const lineItem = (id: number, total: number, uf1Id: string) => ({
+    estimateId: id,
+    useGroupInstanceId: id,
+    total,
+    uf1Id,
+    mf1Id: null,
+    bidPackageId: null,
+  })
+  const code = (key: string) => ({ key, description: key, sortFieldId: 'uf1' })
+
+  const grid = buildGrid({
+    costModel: { id: 1, name: 'Test model', groupBy: 'uf1' },
+    estimates: [estimate(1), estimate(2), estimate(3)],
+    useGroups: [
+      { id: 1, name: 'Apartments' },
+      { id: 2, name: 'Retail' },
+    ],
+    // Estimate 3 has no apartments at all, so it must not count toward them.
+    useGroupInstances: [instance(1, 1), instance(2, 1), instance(3, 2)],
+    lineItems: [lineItem(1, 1000, 'x'), lineItem(2, 2000, 'y'), lineItem(3, 500, 'x')],
+    sortCodeById: new Map([
+      ['x', code('X')],
+      ['y', code('Y')],
+    ]),
+  })
+
+  const apartments = grid.rows.find((r) => r.label === 'Apartments')!
+  const [x, y] = apartments.children!
+  assert.equal(x.cells[2].costPerGsf, null)
+  assert.equal(y.cells[1].costPerGsf, null)
+  assert.equal(x.cells.model.costPerGsf, 5)
+  assert.equal(y.cells.model.costPerGsf, 10)
+  assert.equal(apartments.cells.model.costPerGsf, 15)
 })

@@ -214,15 +214,17 @@ function leafCells(
     cells[String(e.id)] = { costPerGsf: sqft && cost != null ? cost / sqft : null }
   }
 
-  // Averaged over the comparables that actually priced the row: a blank means "this
-  // benchmark didn't carry this scope", so it sits the average out instead of pulling
-  // it toward zero. Worth a second look — whether a walk-up with no elevator line
-  // should drag the elevator average down is the estimator's call, not the grid's.
-  const values = estimates
-    .map((e) => cells[String(e.id)].costPerGsf)
-    .filter((v): v is number => v != null)
+  // Averaged over every comparable that carries this use group. One that priced nothing
+  // under this code shows a blank but counts as $0: it built the space without that
+  // scope. Skipping it instead would average each row over a different set of
+  // comparables, and the rows would add up to more than any of them cost. Comparables
+  // without the use group at all sit out.
+  const carriers = estimates.filter((e) => section.sqftByEstimate.get(e.id))
+  const rates = carriers.map((e) => cells[String(e.id)].costPerGsf)
   cells[MODEL] = {
-    costPerGsf: values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : null,
+    costPerGsf: rates.some((r) => r != null)
+      ? rates.reduce<number>((sum, r) => sum + (r ?? 0), 0) / rates.length
+      : null,
   }
   return cells
 }
