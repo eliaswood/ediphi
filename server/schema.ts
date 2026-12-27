@@ -110,16 +110,13 @@ export const lineItems = sqliteTable('line_items', {
 // rest of the feature needs (cell overrides, custom rows, …).
 // ─────────────────────────────────────────────────────────────────────────────
 
-// The cost model itself. `groupBy` is the sort field applied BELOW the use group
-// level — one level for now (Use Group > Bid Package). The brief wants several
-// ("UF1 > MF1"), which is why this will likely want to become a list.
+// The cost model itself. `groupBy` lists the sort fields applied BELOW the use group
+// level, outermost first and comma-separated: 'uf1,mf1' is Use Group > UF1 > MF1. It is
+// only ever read and written whole; server/grouping.ts parses and validates it.
 export const costModels = sqliteTable('cost_models', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
-  groupBy: text('group_by')
-    .notNull()
-    .references(() => sortFields.key)
-    .default('bid_package'),
+  groupBy: text('group_by').notNull().default('bid_package'),
   createdAt: text('created_at').notNull(),
 })
 

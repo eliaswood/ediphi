@@ -98,8 +98,8 @@ export interface ModelUseGroup {
 export interface CostModelGrid {
   id: number
   name: string
-  /** The sort field grouped below the use group level. */
-  groupBy: string
+  /** The sort fields grouped below the use group level, outermost first. */
+  groupBy: string[]
   /** Every tenant use group, including those the model leaves out. */
   useGroups: ModelUseGroup[]
   columns: GridColumn[]

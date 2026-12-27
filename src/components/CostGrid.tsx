@@ -28,6 +28,10 @@ const theme = themeQuartz.withParams({
   oddRowBackgroundColor: 'hsl(220 14% 99.6%)',
 })
 
+/** Group rows are shaded by depth, so nested groups stay distinct from their section. */
+const groupClass = (row: FlatRow | undefined) =>
+  row?.kind === 'group' ? (row.level === 0 ? 'cm-group-0' : 'cm-group-1') : ''
+
 /** Column id of the model's one editable column. */
 const GSF = 'gsf'
 
@@ -35,7 +39,7 @@ const GSF = 'gsf'
 const modelColumn: ColDef<FlatRow> = {
   type: 'rightAligned',
   cellClass: (p: CellClassParams<FlatRow>) =>
-    `ag-right-aligned-cell tabular-nums cm-col-model${p.data?.kind === 'group' ? ' cm-group-0' : ''}`,
+    `ag-right-aligned-cell tabular-nums cm-col-model ${groupClass(p.data)}`,
 }
 
 /**
@@ -96,7 +100,7 @@ export function CostGrid({
           'ag-right-aligned-cell',
           'tabular-nums',
           isModel ? 'cm-col-model' : '',
-          p.data?.kind === 'group' ? 'cm-group-0' : '',
+          groupClass(p.data),
         ]
           .filter(Boolean)
           .join(' '),
@@ -114,7 +118,7 @@ export function CostGrid({
         minWidth: 280,
         cellRenderer: ScopeCell,
         cellRendererParams: { toggle },
-        cellClass: (p: CellClassParams<FlatRow>) => (p.data?.kind === 'group' ? 'cm-group-0' : ''),
+        cellClass: (p: CellClassParams<FlatRow>) => groupClass(p.data),
       },
       // Benchmark columns first, then the cost model's own — the server hands the
       // columns over in that order.
@@ -139,7 +143,7 @@ export function CostGrid({
         width: 130,
         minWidth: 110,
         // Square footage belongs to the use group, so only its row takes one.
-        editable: (p) => p.data?.kind === 'group',
+        editable: (p) => p.data?.level === 0,
         singleClickEdit: true,
         cellEditor: 'agTextCellEditor',
         cellDataType: false,
@@ -185,7 +189,7 @@ export function CostGrid({
         columnDefs={columnDefs}
         rowData={rows}
         getRowId={(p) => p.data.key}
-        getRowClass={(p) => (p.data?.kind === 'group' ? 'cm-group-0' : '')}
+        getRowClass={(p) => groupClass(p.data)}
         onCellKeyDown={onCellKeyDown}
         readOnlyEdit
         onCellEditRequest={onCellEditRequest}
@@ -200,7 +204,7 @@ export function CostGrid({
 
 /** The model's GSF, drawn as a field so it reads as editable even while empty. */
 function GsfCell({ data }: ICellRendererParams<FlatRow>) {
-  if (data?.kind !== 'group') return null
+  if (data?.level !== 0) return null
   return (
     <span className={data.gsf == null ? 'cm-gsf-field cm-gsf-empty' : 'cm-gsf-field'}>
       {data.gsf == null ? 'Set GSF' : fmtInt(data.gsf)}
