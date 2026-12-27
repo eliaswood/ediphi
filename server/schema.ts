@@ -1,4 +1,4 @@
-import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 // Single source of truth for the DB shape AND the row types.
 // Add the tables you need, then run `npm run db:push` to sync the database.
@@ -106,8 +106,7 @@ export const lineItems = sqliteTable('line_items', {
 // — never stored — so the numbers are stable and reproducible. The derivation lives
 // in server/costModel.ts.
 //
-// This is a starting point, not a finished model: add the columns and tables the
-// rest of the feature needs (cell overrides, custom rows, …).
+// What IS stored is only what the estimator decided: use groups, GSF, overrides, rows.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The cost model itself. `groupBy` lists the sort fields applied BELOW the use group
@@ -149,6 +148,40 @@ export const costModelUseGroups = sqliteTable(
   (t) => [primaryKey({ columns: [t.costModelId, t.useGroupId] })],
 )
 
+// Values the estimator typed over a cell. `rowKey` is the grid row's path and `grouping`
+// the grouping it was made in: change the grouping and the row it belongs to no longer
+// exists, so the override waits there rather than being guessed onto other rows.
+// `columnKey` is a benchmark's id, 'model' (the model's Cost/GSF) or 'total'. Catalog rows
+// are never touched; an override only ever applies inside its own cost model.
+export const costModelOverrides = sqliteTable(
+  'cost_model_overrides',
+  {
+    costModelId: integer('cost_model_id')
+      .notNull()
+      .references(() => costModels.id),
+    grouping: text('grouping').notNull(),
+    rowKey: text('row_key').notNull(),
+    columnKey: text('column_key').notNull(),
+    value: real('value').notNull(),
+    reason: text('reason'),
+  },
+  (t) => [primaryKey({ columns: [t.costModelId, t.grouping, t.rowKey, t.columnKey] })],
+)
+
+// Rows added for scope none of the benchmarks have. They hold no numbers themselves:
+// values go in as overrides, like any other cell.
+export const costModelCustomRows = sqliteTable(
+  'cost_model_custom_rows',
+  {
+    costModelId: integer('cost_model_id')
+      .notNull()
+      .references(() => costModels.id),
+    grouping: text('grouping').notNull(),
+    rowKey: text('row_key').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.costModelId, t.grouping, t.rowKey] })],
+)
+
 export type UseGroup = typeof useGroups.$inferSelect
 export type SortField = typeof sortFields.$inferSelect
 export type SortCode = typeof sortCodes.$inferSelect
@@ -158,3 +191,5 @@ export type LineItem = typeof lineItems.$inferSelect
 export type CostModel = typeof costModels.$inferSelect
 export type CostModelEstimate = typeof costModelEstimates.$inferSelect
 export type CostModelUseGroup = typeof costModelUseGroups.$inferSelect
+export type CostModelOverride = typeof costModelOverrides.$inferSelect
+export type CostModelCustomRow = typeof costModelCustomRows.$inferSelect

@@ -55,34 +55,44 @@ body {
   background: hsl(220 14% 98.5%);
 }
 
-/* Drop-this-benchmark control in a column header: quiet until you go for it. */
-.cm-header-btn {
+/* Add or delete a row, from its Scope cell: quiet until you go for it. */
+.cm-row-btn {
   display: inline-grid;
   place-items: center;
-  height: 18px;
-  width: 18px;
+  height: 20px;
+  width: 20px;
+  margin-left: 4px;
   flex-shrink: 0;
   border-radius: 4px;
   color: var(--color-muted-foreground);
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: pointer;
-  transition: opacity 0.12s ease;
 }
-.cm-header-btn:hover,
-.cm-header-btn:focus-visible {
+.cm-row-btn:hover {
   opacity: 1;
   background: hsl(220 14% 90%);
   color: var(--color-foreground);
 }
 
+/* A value the estimator typed: a blue corner, so overrides stand out while scanning. */
+.cm-edited {
+  background-image: linear-gradient(135deg, hsl(221 83% 53%) 6px, transparent 6px);
+  background-repeat: no-repeat;
+}
+
+.cm-footer {
+  font-weight: 600;
+}
+
 /* The cost model's own columns, tinted to separate them from the comparables. */
 .cm-col-model {
-  background: hsl(221 83% 98%);
+  background-color: hsl(221 83% 98%);
 }
 
 /* On a group row the group shading wins, so the bands read as continuous. */
-.cm-group-0 .cm-col-model {
-  background: hsl(220 14% 96%);
+.cm-group-0 .cm-col-model,
+.cm-group-1 .cm-col-model {
+  background-color: transparent;
 }
 
 /* A use group's GSF: outlined like an input, dashed until it has a value. */

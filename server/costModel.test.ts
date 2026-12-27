@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { buildGrid, type BuildGridInput } from './costModel'
-import { validGrouping } from './grouping'
+import { parseRowKey, validGrouping } from './grouping'
 import type { GridRow } from '../shared/types'
 
 // Runs the derivation over the real seed catalog and checks it against totals worked
@@ -26,6 +26,8 @@ function inputFor(
     })),
     useGroups: seed.use_groups,
     modelUseGroups,
+    overrides: [],
+    customRows: [],
     useGroupInstances: chosen.flatMap((e: any) =>
       e.use_group_instances.map((i: any) => ({
         id: i.id,
@@ -134,6 +136,8 @@ test('a code one benchmark lacks stays blank there but averages in as $0', () =>
       { id: 2, name: 'Retail' },
     ],
     modelUseGroups: [],
+    overrides: [],
+    customRows: [],
     // Estimate 3 has no apartments at all, so it must not count toward them.
     useGroupInstances: [instance(1, 1), instance(2, 1), instance(3, 2)],
     lineItems: [lineItem(1, 1000, 'x'), lineItem(2, 2000, 'y'), lineItem(3, 500, 'x')],
@@ -262,4 +266,137 @@ test('a grouping must be different, known sort fields', () => {
   assert.deepEqual(validGrouping(['uf1', 'mf1']), ['uf1', 'mf1'])
   for (const bad of [[], ['uf1', 'uf1'], ['nope'], ['toString'], 'uf1', null, [1]])
     assert.equal(validGrouping(bad), null)
+})
+
+// ── Overrides, custom rows and the footer ───────────────────────────────────
+const GSF = 10_000
+const allGsf = seed.use_groups.map((u: any) => ({ useGroupId: u.id, included: true, gsf: GSF }))
+const leavesOf = (rows: GridRow[]): GridRow[] =>
+  rows.flatMap((r) => (r.kind === 'leaf' ? [r] : leavesOf(r.children!)))
+const override = (rowKey: string, columnKey: string, value: number, grouping = 'uf1') => ({
+  grouping,
+  rowKey,
+  columnKey,
+  value,
+  reason: 'why',
+})
+const base = inputFor([1, 2], 'uf1', allGsf)
+const apartmentsRow = () => buildGrid(base).rows.find((r) => r.label === 'Apartments')!.children![0]
+
+test('overriding a benchmark cell moves the average and everything above it', () => {
+  const before = apartmentsRow()
+  const grid = buildGrid({ ...base, overrides: [override(before.key, '1', 100)] })
+  const section = grid.rows.find((r) => r.label === 'Apartments')!
+  const row = section.children![0]
+  assert.deepEqual(row.cells[1], {
+    costPerGsf: 100,
+    edit: { original: before.cells[1].costPerGsf, reason: 'why' },
+  })
+  assertClose(row.cells.model.costPerGsf, (100 + before.cells[2].costPerGsf!) / 2, TOLERANCE)
+  assertClose(row.total, row.cells.model.costPerGsf! * GSF, 1e-6)
+  assertClose(
+    section.total,
+    section.children!.reduce((n, r) => n + r.total!, 0),
+    1e-6,
+  )
+})
+
+test('an overridden model value holds still when the benchmarks change', () => {
+  const { key } = apartmentsRow()
+  for (const ids of [[1, 2], [1, 2, 3], []]) {
+    const grid = buildGrid({
+      ...inputFor(ids, 'uf1', allGsf),
+      overrides: [override(key, 'model', 42)],
+    })
+    // Even with no benchmarks left, the row stays: someone set that number by hand.
+    const row = leavesOf(grid.rows).find((r) => r.key === key)!
+    assert.equal(row.cells.model.costPerGsf, 42)
+    assert.equal(row.total, 42 * GSF)
+  }
+})
+
+test('an overridden Total works back to a Cost/GSF and survives a missing GSF', () => {
+  const before = apartmentsRow()
+  const overrides = [override(before.key, 'total', 500_000)]
+  const row = leavesOf(buildGrid({ ...base, overrides }).rows).find((r) => r.key === before.key)!
+  assert.equal(row.total, 500_000)
+  assert.equal(row.cells.model.costPerGsf, 50)
+  assert.deepEqual(row.totalEdit, { original: before.total, reason: 'why' })
+
+  const noGsf = buildGrid({ ...inputFor([1, 2], 'uf1'), overrides })
+  assert.equal(leavesOf(noGsf.rows).find((r) => r.key === before.key)!.total, 500_000)
+  assert.equal(noGsf.summary.total, 500_000)
+  assert.equal(noGsf.summary.costPerGsf.model, null)
+})
+
+test('edits stay with the grouping they were made in and are reported elsewhere', () => {
+  const { key } = apartmentsRow()
+  const edits = {
+    overrides: [override(key, 'model', 42)],
+    customRows: [{ grouping: 'uf1', rowKey: `ug:${useGroupId('Amenity')}/uf1:x` }],
+  }
+  const other = inputFor([1, 2], 'uf1,mf1', allGsf)
+  const grid = buildGrid({ ...other, ...edits })
+  assert.deepEqual(grid.rows, buildGrid(other).rows)
+  assert.deepEqual(grid.hiddenEdits, [{ groupBy: ['uf1'], overrides: 1, customRows: 1 }])
+  assert.deepEqual(buildGrid({ ...base, ...edits }).hiddenEdits, [])
+})
+
+test('a custom row starts blank and counts once it has a value', () => {
+  const ids = seed.sort_codes.filter((c: any) => c.sort_field_id === 'uf1').map((c: any) => c.id)
+  const existing = new Set(leavesOf(buildGrid(base).rows).map((r) => r.key))
+  const rowKey = ids
+    .map((id: string) => `ug:${useGroupId('Apartments')}/uf1:${id}`)
+    .find((k: string) => !existing.has(k))
+  assert.ok(rowKey)
+  const customRows = [{ grouping: 'uf1', rowKey }]
+  const before = buildGrid(base)
+
+  const blank = buildGrid({ ...base, customRows })
+  const row = leavesOf(blank.rows).find((r) => r.key === rowKey)!
+  assert.equal(row.custom, true)
+  assert.deepEqual([row.cells.model.costPerGsf, row.total], [null, null])
+  assert.equal(blank.summary.total, before.summary.total)
+
+  const filled = buildGrid({ ...base, customRows, overrides: [override(rowKey, 'model', 3)] })
+  assertClose(filled.summary.total, before.summary.total! + 3 * GSF, 1e-4)
+})
+
+test('the footer is dollars over square feet, not a sum of rates', () => {
+  const ids = [1, 2, 3, 4, 5]
+  for (const groupBy of ['uf1', 'uf1,mf1']) {
+    const grid = buildGrid(inputFor(ids, groupBy, allGsf))
+    for (const id of ids) {
+      const e = seed.benchmarked_estimates.find((b: any) => b.id === id)
+      const cost = e.line_items
+        .filter((li: any) => li.use_group_instance_id != null)
+        .reduce((n: number, li: any) => n + li.total, 0)
+      const sqft = e.use_group_instances.reduce((n: number, i: any) => n + i.sqft, 0)
+      assertClose(grid.summary.costPerGsf[id], cost / sqft, TOLERANCE)
+    }
+    const total = leavesOf(grid.rows).reduce((n, r) => n + (r.total ?? 0), 0)
+    assertClose(grid.summary.total, total, 1e-4)
+    assert.equal(grid.summary.gsf, GSF * seed.use_groups.length)
+    assert.deepEqual(grid.summary.unpriced, [])
+  }
+})
+
+test('the footer names the use groups its Total is missing', () => {
+  const grid = buildGrid(
+    inputFor([1, 2], 'uf1', [{ useGroupId: useGroupId('Apartments'), included: true, gsf: GSF }]),
+  )
+  assert.ok(!grid.summary.unpriced.includes('Apartments'))
+  assert.ok(grid.summary.unpriced.includes('Retail'))
+  const apartments = grid.rows.find((r) => r.label === 'Apartments')!
+  assert.equal(grid.summary.total, apartments.total)
+  assertClose(grid.summary.costPerGsf.model, apartments.cells.model.costPerGsf, TOLERANCE)
+})
+
+test('row keys only parse as a full path in their own grouping', () => {
+  assert.deepEqual(parseRowKey('ug:1/uf1:a/mf1:none', ['uf1', 'mf1']), {
+    useGroupId: 1,
+    codeIds: ['a', ''],
+  })
+  for (const bad of ['ug:1', 'ug:1/uf1:a', 'ug:1/mf1:a/uf1:b', 'x/uf1:a/mf1:b', 'ug:1/uf1:/mf1:b'])
+    assert.equal(parseRowKey(bad, ['uf1', 'mf1']), null)
 })

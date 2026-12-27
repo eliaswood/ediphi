@@ -37,6 +37,16 @@ export const parseGsf = (text: string): number | null | undefined => {
 }
 
 /**
+ * Money as typed: "$1,234.50" → 1234.5, blank → null (puts the original back). Returns
+ * undefined for anything that isn't a number, zero or more.
+ */
+export const parseMoney = (text: string): number | null | undefined => {
+  const digits = text.replace(/[$,\s]/g, '')
+  if (!digits) return null
+  return /^(\d+\.?\d*|\.\d+)$/.test(digits) ? Number(digits) : undefined
+}
+
+/**
  * "Sep 2023" from a benchmark's ISO completion timestamp, read in UTC — the stamps
  * are UTC midnight, so reading them locally can slip the month backwards.
  */

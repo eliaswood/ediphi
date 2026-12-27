@@ -32,6 +32,11 @@ test('reseeding is repeatable and leaves cost models intact', async () => {
   db.insert(schema.costModelUseGroups)
     .values({ costModelId: model.id, useGroupId: 1, included: false, gsf: 50_000 })
     .run()
+  const row = { costModelId: model.id, grouping: 'uf1', rowKey: 'ug:1/uf1:x' }
+  db.insert(schema.costModelCustomRows).values(row).run()
+  db.insert(schema.costModelOverrides)
+    .values({ ...row, columnKey: 'model', value: 12.5, reason: 'why' })
+    .run()
 
   const lineItemCount = db.select().from(schema.lineItems).all().length
   seedBenchmarks(db, { reset: true })
@@ -43,4 +48,6 @@ test('reseeding is repeatable and leaves cost models intact', async () => {
   assert.deepEqual(db.select().from(schema.costModelUseGroups).all(), [
     { costModelId: model.id, useGroupId: 1, included: false, gsf: 50_000 },
   ])
+  assert.equal(db.select().from(schema.costModelCustomRows).all().length, 1)
+  assert.equal(db.select().from(schema.costModelOverrides).all()[0].value, 12.5)
 })

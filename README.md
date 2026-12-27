@@ -50,7 +50,7 @@ send candidates: same contents, plus a fresh repo with a single "Initial state" 
 ```
 src/               React SPA
   routes/          File-based routes (TanStack Router regenerates routeTree.gen.ts)
-  components/      CostGrid, BenchmarkToggles, UseGroupPicker, and a small shadcn/ui kit in ui/
+  components/      CostGrid, the toolbar pickers, and a small shadcn/ui kit in ui/
   lib/             api.ts (typed fetch wrapper), utils.ts (cn + formatters)
 server/            Hono API
   index.ts         Routes
@@ -80,9 +80,8 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 
 - **Cost models** — create, rename and delete, in `src/routes/index.tsx` (the list) and
   `src/routes/cost-models.$id.tsx` (the workspace).
-- **Benchmark selection** — `src/components/BenchmarkToggles.tsx`, a checkbox per
-  estimate in the toolbar. Toggling one saves immediately and answers with the
-  re-derived grid.
+- **Benchmark and use group selection** — `src/components/CheckPicker.tsx`, a toolbar
+  checklist used for both. Each tick saves immediately and answers with the re-derived grid.
 - **The comparison grid** — `src/components/CostGrid.tsx`, on AG Grid Community. Row
   grouping is an Enterprise feature, so the server hands over a row tree and the client
   flattens it and renders its own expand/collapse. The cost model's own column sits at
@@ -96,18 +95,27 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 - **Server-side derivation** — `server/costModel.ts` turns the stored cost-model rows
   plus the seeded catalog into that grid. It's a pure function of its inputs, and every
   number in it (Cost/GSF, the model's average) is derived on read rather than stored.
-- **Use groups and GSF** — `src/components/UseGroupPicker.tsx` chooses which use groups
-  the model covers (all of them to start with), and each use group's row takes the new
-  project's GSF. A use group that's left out keeps its GSF.
+- **Use groups and GSF** — a model starts with every use group, and each one's row takes
+  the new project's GSF. A use group that's left out keeps its GSF.
 - **Total** — the model's Cost/GSF × the use group's GSF, from the unrounded rate. It
-  stays a dash until there's a GSF and at least one benchmark to price from.
-- **Cost-model tables** — `cost_models`, `cost_model_estimates` and
-  `cost_model_use_groups` in `server/schema.ts`, alongside the read-only catalog.
+  stays a dash until there's a GSF and a rate.
+- **Overrides** — type over any lowest-level cell: a benchmark's Cost/GSF, or the model's
+  Cost/GSF or Total. The original stays visible in the bar under the grid
+  (`src/components/EditBar.tsx`), with room for a reason.
+- **Custom rows** — `src/components/AddRowDialog.tsx` adds a row for a sort code the
+  benchmarks don't have. Its values go in as overrides.
+- **Edits belong to a grouping** — overrides and custom rows are stored with the grouping
+  they were made in. Under any other, a notice says they aren't applied and switches back.
+- **Footer** — sums Total, and gives Cost/GSF as total cost ÷ total GSF. It names any use
+  group that has no Total yet.
+- **Cost-model tables** — the `cost_model*` tables in `server/schema.ts`, alongside the
+  read-only catalog.
 
-The grid's Cost/GSF, averages and Totals are tested in `server/costModel.test.ts` against
-figures worked out independently from `seed_data.json`.
+The grid's numbers are tested in `server/costModel.test.ts` against figures worked out
+independently from `seed_data.json`.
 
-The rest of the Acceptance Criteria isn't built: cell overrides, footer summaries, and custom rows.
+**Known gap:** three benchmarks each have one line item with no use group (General Conditions
+& Insurance), which the grid leaves out. See `PLAN.md`.
 
 ## Where to start
 

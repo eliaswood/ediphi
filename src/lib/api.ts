@@ -59,4 +59,22 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(patch),
     }),
+  /** Set a cell's value, its reason, or both. A null value removes the override. */
+  putOverride: (
+    id: number,
+    override: { rowKey: string; columnKey: string; value?: number | null; reason?: string },
+  ) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/overrides`, {
+      method: 'PUT',
+      body: JSON.stringify(override),
+    }),
+  addCustomRow: (id: number, rowKey: string) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/custom-rows`, {
+      method: 'POST',
+      body: JSON.stringify({ rowKey }),
+    }),
+  deleteCustomRow: (id: number, rowKey: string) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/custom-rows?rowKey=${encodeURIComponent(rowKey)}`, {
+      method: 'DELETE',
+    }),
 }

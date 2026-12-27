@@ -21,3 +21,28 @@ export const parseGrouping = (stored: string): SortFieldKey[] =>
   validGrouping(stored.split(',')) ?? ['bid_package']
 
 export const formatGrouping = (groupBy: SortFieldKey[]): string => groupBy.join(',')
+
+/** A row's sort codes, outermost first; '' where the line items carry no code. */
+export type CodePath = string[]
+
+/** A lowest-level row's identity: its path through the grouping, "ug:1/uf1:…/mf1:…". */
+export const formatRowKey = (useGroupId: number, groupBy: SortFieldKey[], codeIds: CodePath) =>
+  [`ug:${useGroupId}`, ...codeIds.map((id, i) => `${groupBy[i]}:${id || 'none'}`)].join('/')
+
+/** The reverse of formatRowKey, or null if the key isn't a full path in this grouping. */
+export function parseRowKey(
+  key: string,
+  groupBy: SortFieldKey[],
+): { useGroupId: number; codeIds: CodePath } | null {
+  const [head, ...rest] = key.split('/')
+  const useGroupId = /^ug:(\d+)$/.exec(head)?.[1]
+  if (!useGroupId || rest.length !== groupBy.length) return null
+  const codeIds: CodePath = []
+  for (const [i, part] of rest.entries()) {
+    const prefix = `${groupBy[i]}:`
+    if (!part.startsWith(prefix) || part.length === prefix.length) return null
+    const id = part.slice(prefix.length)
+    codeIds.push(id === 'none' ? '' : id)
+  }
+  return { useGroupId: Number(useGroupId), codeIds }
+}
