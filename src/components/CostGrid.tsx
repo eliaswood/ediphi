@@ -64,6 +64,10 @@ const editIn = (row: FlatRow | undefined, colId: string): CellEdit | undefined =
 
 const formatFor = (colId: string) => (colId === TOTAL ? fmtMoney : fmtRate)
 
+// Kept out of the component: a new object on each render makes AG Grid reapply every column
+// definition. Widths are `initialWidth` for the same reason, so a resized column stays put.
+const defaultColDef: ColDef<FlatRow> = { suppressMovable: true, resizable: true, sortable: false }
+
 /** Group rows are shaded by depth, so nested groups stay distinct from their section. */
 const rowClassRules = {
   'cm-group-0': (p: { data?: FlatRow }) => p.data?.kind === 'group' && p.data.level === 0,
@@ -152,7 +156,7 @@ export function CostGrid({
         headerName: 'Scope',
         // The one thing that must stay on screen while you scroll across comparables.
         pinned: 'left',
-        width: 300,
+        initialWidth: 300,
         minWidth: 220,
         cellRenderer: ScopeCell,
         cellRendererParams: { actions },
@@ -163,7 +167,7 @@ export function CostGrid({
               headerName: 'Benchmarks, Cost/GSF',
               children: benchmarks.map((col) => ({
                 ...valueColumn(col.key, false),
-                width: 150,
+                initialWidth: 150,
                 minWidth: 120,
                 // Project names are long; wrap them rather than truncating a comparable's
                 // identity down to "Riverside Apartment…".
@@ -191,7 +195,7 @@ export function CostGrid({
             headerName: 'Cost/GSF',
             headerTooltip:
               'Averaged from the benchmarks to the left. A dash counts as $0 if that benchmark has the use group; otherwise it is left out.',
-            width: 115,
+            initialWidth: 115,
             minWidth: 100,
           },
           {
@@ -202,7 +206,7 @@ export function CostGrid({
               'The new project’s square footage for each use group. Type a number to set it.',
             type: 'rightAligned',
             cellClass: 'ag-right-aligned-cell tabular-nums cm-col-model',
-            width: 110,
+            initialWidth: 110,
             minWidth: 100,
             // Square footage belongs to the use group, so only its row takes one.
             editable: (p) => p.data?.kind === 'group' && p.data.level === 0,
@@ -217,7 +221,7 @@ export function CostGrid({
             pinned: 'right',
             headerName: 'Total',
             headerTooltip: 'Cost/GSF × the use group’s GSF. Set a GSF to see it.',
-            width: 130,
+            initialWidth: 130,
             minWidth: 110,
           },
         ],
@@ -282,7 +286,7 @@ export function CostGrid({
           onRowDataUpdated={(e) => e.api.refreshCells({ force: true })}
           tooltipShowDelay={300}
           overlayNoRowsTemplate="No use groups in this cost model. Pick some in the toolbar."
-          defaultColDef={{ suppressMovable: true, resizable: true, sortable: false }}
+          defaultColDef={defaultColDef}
         />
       </div>
       <EditBar
@@ -335,12 +339,12 @@ function selectedEdit(
 
 /** The footer, laid out as a row so it lines up under the columns it sums. */
 function footerRow({ summary }: CostModelGrid): FlatRow {
-  const partial = summary.total != null && summary.unpriced.length > 0
+  const partial = summary.total != null && summary.incomplete.length > 0
   return {
     key: 'footer',
     level: 0,
     kind: 'footer',
-    label: partial ? `Total so far (no ${summary.unpriced.join(', ')})` : 'Total',
+    label: partial ? `Total so far (incomplete: ${summary.incomplete.join(', ')})` : 'Total',
     description: null,
     hasChildren: false,
     collapsed: false,

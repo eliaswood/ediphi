@@ -5,17 +5,17 @@ Requirements come from `pm_notes/product_brief.md`; update this file as each tas
 
 ## Tasks
 
-| #   | Task                                                 | Status                  | Depends on |
-| --- | ---------------------------------------------------- | ----------------------- | ---------- |
-| 1   | Check and fix the grid's existing numbers            | Done                    |            |
-| 2   | Choose use groups, set GSF, derive Total             | Built, uncommitted      |            |
-| 3   | Group more than one level deep (e.g. UF1 > MF1)      | Built, uncommitted      |            |
-| 4   | Override model and benchmark cells                   | Built, uncommitted      | 3          |
-| 5   | Add and delete custom rows                           | Built, uncommitted      | 3, 4       |
-| 6   | Footer summaries                                     | Built, uncommitted      | 2, 4, 5    |
-| 7   | Keep Total on screen; benchmark picker as a dropdown | Built, uncommitted      |            |
-| 8   | Show costs that have no use group ("Blank" row)      | Paused: open question 1 |            |
-| 9   | `SUBMISSION.md`, video, `npm run zip`                | To do                   | all        |
+| #   | Task                                                 | Status                                                        | Depends on |
+| --- | ---------------------------------------------------- | ------------------------------------------------------------- | ---------- |
+| 1   | Check and fix the grid's existing numbers            | Done                                                          |            |
+| 2   | Choose use groups, set GSF, derive Total             | In review: [PR 2](https://github.com/eliaswood/ediphi/pull/2) |            |
+| 3   | Group more than one level deep (e.g. UF1 > MF1)      | In review: [PR 3](https://github.com/eliaswood/ediphi/pull/3) |            |
+| 4   | Override model and benchmark cells                   | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3          |
+| 5   | Add and delete custom rows                           | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3, 4       |
+| 6   | Footer summaries                                     | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 2, 4, 5    |
+| 7   | Keep Total on screen; benchmark picker as a dropdown | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) |            |
+| 8   | Show costs that have no use group ("Blank" row)      | Paused: open question 1                                       |            |
+| 9   | `SUBMISSION.md`, video, `npm run zip`                | To do                                                         | all        |
 
 ## Decisions
 
@@ -42,7 +42,8 @@ Requirements come from `pm_notes/product_brief.md`; update this file as each tas
    as a "Blank" row over the whole building's GSF, averaged only over the benchmarks that
    have it.
 2. **For the PM:** does a code missing from a benchmark mean "not in the project" or
-   "priced under another code"?
+   "priced under another code"? No number depends on it yet: in the seed data, every
+   benchmark prices every code in the use groups it has.
 
 ## Later, not in v1
 

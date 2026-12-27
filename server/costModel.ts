@@ -165,14 +165,19 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
     overrides.set(o.rowKey, byColumn.set(o.columnKey, o))
   }
 
-  // Rows no line item asks for: the estimator's own, and any the model's value was typed
-  // into. The latter must outlive the benchmark they came from, or removing a benchmark
-  // would silently drop a number someone set by hand.
+  // Rows no line item asks for: the estimator's own, and any holding a typed value that
+  // still counts. The latter must outlive the benchmark they came from, or removing a
+  // benchmark would silently drop a number someone set by hand.
   const addedKeys = new Set(
     input.customRows.filter((r) => r.grouping === grouping).map((r) => r.rowKey),
   )
   const keptKeys = [...overrides]
-    .filter(([, byColumn]) => byColumn.has(MODEL) || byColumn.has(TOTAL))
+    .filter(([rowKey, byColumn]) => {
+      const sqft = sqftByUseGroup.get(parseRowKey(rowKey, groupBy)?.useGroupId ?? 0)
+      return [...byColumn.keys()].some(
+        (column) => column === MODEL || column === TOTAL || sqft?.get(Number(column)),
+      )
+    })
     .map(([rowKey]) => rowKey)
 
   const rows = sections.map((section) => {
@@ -438,7 +443,8 @@ function buildSummary(
     costPerGsf,
     gsf: sumPresent(rows.map((row) => row.gsf)),
     total,
-    unpriced: rows.filter((row) => row.total == null).map((row) => row.label),
+    // A Total typed before there's a GSF prices one row, not the use group around it.
+    incomplete: rows.filter((row) => row.total == null || row.gsf == null).map((row) => row.label),
   }
 }
 

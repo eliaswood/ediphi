@@ -327,6 +327,27 @@ test('an overridden Total works back to a Cost/GSF and survives a missing GSF', 
   assert.equal(leavesOf(noGsf.rows).find((r) => r.key === before.key)!.total, 500_000)
   assert.equal(noGsf.summary.total, 500_000)
   assert.equal(noGsf.summary.costPerGsf.model, null)
+  // One typed Total doesn't price the rest of its use group.
+  assert.ok(noGsf.summary.incomplete.includes('Apartments'))
+})
+
+test('a value typed for one benchmark outlives the benchmark its row came from', () => {
+  // Every seeded benchmark prices every code, so take one code away from Market & 5th (2).
+  const { key } = apartmentsRow()
+  const codeId = key.split(':').at(-1)
+  const only1 = (ids: number[]) => {
+    const input = inputFor(ids, 'uf1', allGsf)
+    return {
+      ...input,
+      lineItems: input.lineItems.filter((li) => li.estimateId !== 2 || li.uf1Id !== codeId),
+      overrides: [override(key, '2', 100)],
+    }
+  }
+  const find = (ids: number[]) => leavesOf(buildGrid(only1(ids)).rows).find((r) => r.key === key)
+  assert.equal(find([1, 2])!.cells[2].costPerGsf, 100)
+  assert.equal(find([2])!.cells.model.costPerGsf, 100)
+  // With benchmark 2 gone as well, the value applies to nothing on screen.
+  assert.equal(find([]), undefined)
 })
 
 test('edits stay with the grouping they were made in and are reported elsewhere', () => {
@@ -377,7 +398,7 @@ test('the footer is dollars over square feet, not a sum of rates', () => {
     const total = leavesOf(grid.rows).reduce((n, r) => n + (r.total ?? 0), 0)
     assertClose(grid.summary.total, total, 1e-4)
     assert.equal(grid.summary.gsf, GSF * seed.use_groups.length)
-    assert.deepEqual(grid.summary.unpriced, [])
+    assert.deepEqual(grid.summary.incomplete, [])
   }
 })
 
@@ -385,8 +406,8 @@ test('the footer names the use groups its Total is missing', () => {
   const grid = buildGrid(
     inputFor([1, 2], 'uf1', [{ useGroupId: useGroupId('Apartments'), included: true, gsf: GSF }]),
   )
-  assert.ok(!grid.summary.unpriced.includes('Apartments'))
-  assert.ok(grid.summary.unpriced.includes('Retail'))
+  assert.ok(!grid.summary.incomplete.includes('Apartments'))
+  assert.ok(grid.summary.incomplete.includes('Retail'))
   const apartments = grid.rows.find((r) => r.label === 'Apartments')!
   assert.equal(grid.summary.total, apartments.total)
   assertClose(grid.summary.costPerGsf.model, apartments.cells.model.costPerGsf, TOLERANCE)

@@ -82,8 +82,8 @@ export interface GridSummary {
   costPerGsf: Record<string, number | null>
   gsf: number | null
   total: number | null
-  /** Included use groups with no Total, so a partial sum can't pass for a complete one. */
-  unpriced: string[]
+  /** Included use groups missing a Total or a GSF, so a partial sum can't pass for complete. */
+  incomplete: string[]
 }
 
 /** Overrides and custom rows made under another grouping, which this one can't show. */

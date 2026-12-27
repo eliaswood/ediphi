@@ -107,7 +107,7 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 - **Edits belong to a grouping** — overrides and custom rows are stored with the grouping
   they were made in. Under any other, a notice says they aren't applied and switches back.
 - **Footer** — sums Total, and gives Cost/GSF as total cost ÷ total GSF. It names any use
-  group that has no Total yet.
+  group that isn't fully priced yet.
 - **Cost-model tables** — the `cost_model*` tables in `server/schema.ts`, alongside the
   read-only catalog.
 
