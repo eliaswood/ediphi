@@ -71,6 +71,9 @@ const formatFor = (colId: string) => (colId === TOTAL ? fmtMoney : fmtRate)
 // definition. Widths are `initialWidth` for the same reason, so a resized column stays put.
 const defaultColDef: ColDef<FlatRow> = { suppressMovable: true, resizable: true, sortable: false }
 
+// Setting a headerClass replaces the one `rightAligned` brings, so it's repeated here.
+const MODEL_HEADER_CLASS = 'ag-right-aligned-header cm-head-model'
+
 /** Group rows are shaded by depth, so nested groups stay distinct from their section. */
 const rowClassRules = {
   'cm-group-0': (p: { data?: FlatRow }) => p.data?.kind === 'group' && p.data.level === 0,
@@ -169,9 +172,12 @@ export function CostGrid({
         ? [
             {
               headerName: 'Benchmarks, Cost/GSF',
+              headerClass: 'cm-head-group',
               children: benchmarks.map((col) => ({
                 ...valueColumn(col.key, false),
-                initialWidth: 150,
+                // Share whatever width is left, so the benchmarks always meet the model's
+                // columns; past the minimum they scroll. `initialFlex` lets a resize stick.
+                initialFlex: 1,
                 minWidth: 120,
                 // Project names are long; wrap them rather than truncating a comparable's
                 // identity down to "Riverside Apartment…".
@@ -191,12 +197,14 @@ export function CostGrid({
         : []),
       {
         headerName: grid.name,
+        headerClass: 'cm-head-group cm-head-model',
         // The answer being built stays in view however many comparables there are.
         children: [
           {
             ...valueColumn(MODEL, true),
             pinned: 'right',
             headerName: 'Cost/GSF',
+            headerClass: MODEL_HEADER_CLASS,
             headerTooltip:
               'Averaged from the benchmarks to the left. A dash counts as $0 if that benchmark has the use group; otherwise it is left out.',
             initialWidth: 115,
@@ -206,6 +214,7 @@ export function CostGrid({
             colId: GSF,
             pinned: 'right',
             headerName: 'GSF',
+            headerClass: MODEL_HEADER_CLASS,
             headerTooltip:
               'The new project’s square footage for each use group. Type a number to set it.',
             type: 'rightAligned',
@@ -225,6 +234,7 @@ export function CostGrid({
             ...valueColumn(TOTAL, true),
             pinned: 'right',
             headerName: 'Total',
+            headerClass: MODEL_HEADER_CLASS,
             headerTooltip: 'Cost/GSF × the use group’s GSF. Set a GSF to see it.',
             initialWidth: 130,
             minWidth: 110,
