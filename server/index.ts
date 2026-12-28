@@ -7,7 +7,8 @@ import { and, eq, inArray } from 'drizzle-orm'
 import { db } from './db'
 import * as s from './schema'
 import { buildGrid } from './costModel'
-import type { BenchmarkSummary, CostModelGrid, CostModelSummary } from '../shared/types'
+import { canAddRow, formatGrouping, validGrouping, type SortFieldKey } from './grouping'
+import type { BenchmarkSummary, CostModelGrid, CostModelSummary, GridRow } from '../shared/types'
 
 const app = new Hono()
 
@@ -101,10 +102,14 @@ app.get('/api/cost-models/:id', (c) => respondWithGrid(c, Number(c.req.param('id
 
 app.patch('/api/cost-models/:id', async (c) => {
   const id = Number(c.req.param('id'))
-  const body = await c.req.json<{ name?: string; groupBy?: string }>()
+  const body = await c.req.json<{ name?: string; groupBy?: unknown }>()
   const patch: Partial<typeof s.costModels.$inferInsert> = {}
   if (body.name?.trim()) patch.name = body.name.trim()
-  if (body.groupBy) patch.groupBy = body.groupBy
+  if (body.groupBy !== undefined) {
+    const groupBy = validGrouping(body.groupBy)
+    if (!groupBy) return c.json({ error: 'grouping must be a list of different sort fields' }, 400)
+    patch.groupBy = formatGrouping(groupBy)
+  }
   if (Object.keys(patch).length)
     db.update(s.costModels).set(patch).where(eq(s.costModels.id, id)).run()
   return respondWithGrid(c, id)
@@ -114,6 +119,8 @@ app.delete('/api/cost-models/:id', (c) => {
   const id = Number(c.req.param('id'))
   db.transaction((tx) => {
     tx.delete(s.costModelEstimates).where(eq(s.costModelEstimates.costModelId, id)).run()
+    tx.delete(s.costModelOverrides).where(eq(s.costModelOverrides.costModelId, id)).run()
+    tx.delete(s.costModelCustomRows).where(eq(s.costModelCustomRows.costModelId, id)).run()
     tx.delete(s.costModelUseGroups).where(eq(s.costModelUseGroups.costModelId, id)).run()
     tx.delete(s.costModels).where(eq(s.costModels.id, id)).run()
   })
@@ -185,6 +192,120 @@ app.patch('/api/cost-models/:id/use-groups/:useGroupId', async (c) => {
   return respondWithGrid(c, costModelId)
 })
 
+// ─── Overrides and custom rows ──────────────────────────────────────────────
+// Both belong to the grouping on screen when they're made, so each write is checked
+// against the grid as it stands: a stale page can't edit a row that's no longer there.
+
+/** Set a cell's value and/or reason. A null value removes the override. */
+app.put('/api/cost-models/:id/overrides', async (c) => {
+  const costModelId = Number(c.req.param('id'))
+  const { rowKey, columnKey, value, reason } = await c.req.json<Record<string, unknown>>()
+  const grid = computeGrid(costModelId)
+  if (!grid) return c.json({ error: 'not found' }, 404)
+
+  const row = leafRows(grid.rows).find((r) => r.key === rowKey)
+  if (!row) return c.json({ error: 'only the lowest-level rows can be overridden' }, 400)
+  if (typeof columnKey !== 'string' || !(columnKey === 'total' || row.cells[columnKey]))
+    return c.json({ error: 'unknown column' }, 400)
+  if (row.cells[columnKey]?.absent)
+    return c.json({ error: 'that benchmark doesn’t have this use group' }, 400)
+  if (value != null && !(typeof value === 'number' && Number.isFinite(value) && value >= 0))
+    return c.json({ error: 'the value must be a number, zero or more' }, 400)
+  if (reason != null && typeof reason !== 'string')
+    return c.json({ error: 'the reason must be text' }, 400)
+
+  const o = s.costModelOverrides
+  const grouping = formatGrouping(grid.groupBy as SortFieldKey[])
+  const cell = (key: string) =>
+    and(
+      eq(o.costModelId, costModelId),
+      eq(o.grouping, grouping),
+      eq(o.rowKey, row.key),
+      eq(o.columnKey, key),
+    )
+  db.transaction((tx) => {
+    if (value === null) {
+      tx.delete(o).where(cell(columnKey)).run()
+      return
+    }
+    const patch = {
+      ...(value !== undefined && { value: value as number }),
+      ...(reason !== undefined && { reason: (reason as string | null)?.trim() || null }),
+    }
+    if (value === undefined) {
+      if (reason !== undefined) tx.update(o).set(patch).where(cell(columnKey)).run()
+      return
+    }
+    // The model's Cost/GSF and Total are two ways to say one thing: the latest one wins.
+    if (columnKey === 'total') tx.delete(o).where(cell('model')).run()
+    if (columnKey === 'model') tx.delete(o).where(cell('total')).run()
+    tx.insert(o)
+      .values({
+        costModelId,
+        grouping,
+        rowKey: row.key,
+        columnKey,
+        value: value as number,
+        ...patch,
+      })
+      .onConflictDoUpdate({
+        target: [o.costModelId, o.grouping, o.rowKey, o.columnKey],
+        set: patch,
+      })
+      .run()
+  })
+  return respondWithGrid(c, costModelId)
+})
+
+app.post('/api/cost-models/:id/custom-rows', async (c) => {
+  const costModelId = Number(c.req.param('id'))
+  const { rowKey } = await c.req.json<{ rowKey?: unknown }>()
+  const grid = computeGrid(costModelId)
+  if (!grid) return c.json({ error: 'not found' }, 404)
+
+  const groupBy = grid.groupBy as SortFieldKey[]
+  const existingKeys = new Set(allRows(grid.rows).map((r) => r.key))
+  const fieldByCode = new Map(
+    db
+      .select()
+      .from(s.sortCodes)
+      .all()
+      .map((code) => [code.id, code.sortFieldId]),
+  )
+  if (typeof rowKey !== 'string' || !canAddRow(rowKey, groupBy, existingKeys, fieldByCode))
+    return c.json({ error: 'pick a sort code for every level' }, 400)
+  if (existingKeys.has(rowKey)) return c.json({ error: 'that row is already in the table' }, 409)
+
+  db.insert(s.costModelCustomRows)
+    .values({ costModelId, grouping: formatGrouping(groupBy), rowKey })
+    .onConflictDoNothing()
+    .run()
+  return respondWithGrid(c, costModelId)
+})
+
+/** Deletes a custom row and the values typed into it. */
+app.delete('/api/cost-models/:id/custom-rows', (c) => {
+  const costModelId = Number(c.req.param('id'))
+  const rowKey = c.req.query('rowKey') ?? ''
+  const grid = computeGrid(costModelId)
+  if (!grid) return c.json({ error: 'not found' }, 404)
+  if (!leafRows(grid.rows).some((r) => r.key === rowKey && r.custom))
+    return c.json({ error: 'only rows you added can be deleted' }, 400)
+
+  const grouping = formatGrouping(grid.groupBy as SortFieldKey[])
+  db.transaction((tx) => {
+    for (const t of [s.costModelOverrides, s.costModelCustomRows])
+      tx.delete(t)
+        .where(and(eq(t.costModelId, costModelId), eq(t.grouping, grouping), eq(t.rowKey, rowKey)))
+        .run()
+  })
+  return respondWithGrid(c, costModelId)
+})
+
+const allRows = (rows: GridRow[]): GridRow[] =>
+  rows.flatMap((row) => [row, ...allRows(row.children ?? [])])
+const leafRows = (rows: GridRow[]) => allRows(rows).filter((row) => row.kind === 'leaf')
+
 /**
  * Loads everything one cost model needs and derives its grid. Every read AND write
  * endpoint answers with this, so the client always renders server-derived numbers
@@ -212,6 +333,16 @@ function computeGrid(id: number): CostModelGrid | null {
       .select()
       .from(s.costModelUseGroups)
       .where(eq(s.costModelUseGroups.costModelId, id))
+      .all(),
+    overrides: db
+      .select()
+      .from(s.costModelOverrides)
+      .where(eq(s.costModelOverrides.costModelId, id))
+      .all(),
+    customRows: db
+      .select()
+      .from(s.costModelCustomRows)
+      .where(eq(s.costModelCustomRows.costModelId, id))
       .all(),
     estimates: forEstimates(() =>
       db

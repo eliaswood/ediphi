@@ -11,6 +11,8 @@ export type {
   CostModel,
   CostModelEstimate,
   CostModelUseGroup,
+  CostModelOverride,
+  CostModelCustomRow,
 } from '../server/schema'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -61,6 +63,36 @@ export interface GridColumn {
 /** One (row, column) intersection. Cost/GSF in dollars per square foot. */
 export interface GridCell {
   costPerGsf: number | null
+  /** Set when the estimator typed this value. */
+  edit?: CellEdit
+  /** The benchmark doesn't have this use group, so there's no Cost/GSF to give it. */
+  absent?: boolean
+  /** Worked back from a typed Total rather than averaged. */
+  fromTotal?: boolean
+}
+
+/** What an override replaced, and why. */
+export interface CellEdit {
+  /** The derived value underneath, which resetting brings back. */
+  original: number | null
+  reason: string | null
+}
+
+/** The footer: each column over the whole model. */
+export interface GridSummary {
+  /** Cost ÷ square footage across use groups. Rates don't add up when the areas differ. */
+  costPerGsf: Record<string, number | null>
+  gsf: number | null
+  total: number | null
+  /** Included use groups missing a Total or a GSF, so a partial sum can't pass for complete. */
+  incomplete: string[]
+}
+
+/** Overrides and custom rows made under another grouping, which this one can't show. */
+export interface HiddenEdits {
+  groupBy: string[]
+  overrides: number
+  customRows: number
 }
 
 /**
@@ -83,6 +115,12 @@ export interface GridRow {
   gsf: number | null
   /** The model's Cost/GSF × its GSF for the use group. Null while either is missing. */
   total: number | null
+  /** Set when the estimator typed the Total; the Cost/GSF is then worked back from it. */
+  totalEdit?: CellEdit
+  /** Added by the estimator, with no benchmark behind it. */
+  custom?: boolean
+  /** Custom rows: values saved on it, including for benchmarks since taken out of the model. */
+  savedValues?: number
   children?: GridRow[]
 }
 
@@ -98,10 +136,12 @@ export interface ModelUseGroup {
 export interface CostModelGrid {
   id: number
   name: string
-  /** The sort field grouped below the use group level. */
-  groupBy: string
+  /** The sort fields grouped below the use group level, outermost first. */
+  groupBy: string[]
   /** Every tenant use group, including those the model leaves out. */
   useGroups: ModelUseGroup[]
   columns: GridColumn[]
   rows: GridRow[]
+  summary: GridSummary
+  hiddenEdits: HiddenEdits[]
 }

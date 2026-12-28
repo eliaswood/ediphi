@@ -1,42 +1,36 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { AgGridReact } from 'ag-grid-react'
 import {
   AllCommunityModule,
   ModuleRegistry,
   themeQuartz,
-  type CellClassParams,
+  type CellEditingStartedEvent,
   type CellEditRequestEvent,
+  type CellFocusedEvent,
   type CellKeyDownEvent,
   type ColDef,
+  type ColGroupDef,
   type ICellRendererParams,
-  type ValueGetterParams,
 } from 'ag-grid-community'
-import { ChevronDown, ChevronRight } from 'lucide-react'
-import type { CostModelGrid, GridCell, GridRow } from '../../shared/types'
+import { ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react'
+import type { CellEdit, CostModelGrid, GridCell, GridRow } from '../../shared/types'
+import type { Catalog } from '../lib/api'
 import { fmtInt, fmtMoney, fmtMonthYear, fmtRate } from '../lib/utils'
+import { AddRowDialog } from './AddRowDialog'
+import { EditBar, type SelectedEdit } from './EditBar'
 
 ModuleRegistry.registerModules([AllCommunityModule])
 
 const theme = themeQuartz.withParams({
   fontFamily: 'ui-sans-serif, system-ui, sans-serif',
   fontSize: 13,
-  headerHeight: 52,
+  headerHeight: 32,
   rowHeight: 32,
   spacing: 5,
   borderColor: 'hsl(220 13% 91%)',
   headerBackgroundColor: 'hsl(220 14% 98%)',
   oddRowBackgroundColor: 'hsl(220 14% 99.6%)',
 })
-
-/** Column id of the model's one editable column. */
-const GSF = 'gsf'
-
-/** Shared by the model's GSF and Total columns, matching its Cost/GSF column. */
-const modelColumn: ColDef<FlatRow> = {
-  type: 'rightAligned',
-  cellClass: (p: CellClassParams<FlatRow>) =>
-    `ag-right-aligned-cell tabular-nums cm-col-model${p.data?.kind === 'group' ? ' cm-group-0' : ''}`,
-}
 
 /**
  * A row as AG Grid sees it. Row grouping is an Enterprise feature, so we keep the
@@ -48,26 +42,95 @@ interface FlatRow {
   level: number
   label: string
   description: string | null
-  kind: 'group' | 'leaf'
+  kind: 'group' | 'leaf' | 'footer'
   hasChildren: boolean
   collapsed: boolean
   cells: Record<string, GridCell>
   useGroupId: number
   gsf: number | null
   total: number | null
+  totalEdit?: CellEdit
+  custom?: boolean
+  savedValues?: number
+}
+
+// Column ids match the keys the server stores overrides under: a benchmark's id, 'model'
+// or 'total'. GSF belongs to the use group, so it saves separately.
+const GSF = 'gsf'
+const MODEL = 'model'
+const TOTAL = 'total'
+
+/** The override in a cell, if the estimator typed one there. */
+const editIn = (row: FlatRow | undefined, colId: string): CellEdit | undefined =>
+  colId === TOTAL ? row?.totalEdit : row?.cells[colId]?.edit
+
+const formatFor = (colId: string) => (colId === TOTAL ? fmtMoney : fmtRate)
+
+// Kept out of the component: a new object on each render makes AG Grid reapply every column
+// definition. Widths are `initialWidth` for the same reason, so a resized column stays put.
+const defaultColDef: ColDef<FlatRow> = { suppressMovable: true, resizable: true, sortable: false }
+
+/** Group rows are shaded by depth, so nested groups stay distinct from their section. */
+const rowClassRules = {
+  'cm-group-0': (p: { data?: FlatRow }) => p.data?.kind === 'group' && p.data.level === 0,
+  'cm-group-1': (p: { data?: FlatRow }) => p.data?.kind === 'group' && p.data.level > 0,
+  'cm-footer': (p: { data?: FlatRow }) => p.data?.kind === 'footer',
+}
+
+/** What the benchmark, Cost/GSF and Total columns share: a number you can type over. */
+function valueColumn(colId: string, isModel: boolean): ColDef<FlatRow> {
+  const format = formatFor(colId)
+  return {
+    colId,
+    type: 'rightAligned',
+    cellClass: `ag-right-aligned-cell tabular-nums${isModel ? ' cm-col-model' : ''}`,
+    cellClassRules: { 'cm-edited': (p) => !!editIn(p.data, colId) },
+    cellDataType: false,
+    // Only lowest-level rows take a value; everything above is their sum. A benchmark
+    // without this use group has no square footage, so there's nothing to type a rate for.
+    editable: (p) => p.data?.kind === 'leaf' && !p.data.cells[colId]?.absent,
+    cellEditor: 'agTextCellEditor',
+    // Edit what's on screen ($23.56), not the fifteen decimals behind it.
+    cellEditorParams: { useFormatter: true },
+    valueGetter: (p) =>
+      (colId === TOTAL ? p.data?.total : p.data?.cells[colId]?.costPerGsf) ?? null,
+    valueFormatter: (p) => format(p.value),
+    tooltipValueGetter: (p) => {
+      const edit = editIn(p.data, colId)
+      if (edit)
+        return `Overridden, was ${edit.original == null ? 'blank' : format(edit.original)}. ${edit.reason ?? 'No reason given.'}`
+      if (colId === MODEL && p.data?.cells[MODEL]?.fromTotal)
+        return 'Worked back from the overridden Total.'
+      return null
+    },
+  }
 }
 
 export function CostGrid({
   grid,
+  catalog,
   onGsfChange,
+  onValueChange,
+  onReasonChange,
+  onAddRow,
+  onDeleteRow,
 }: {
   grid: CostModelGrid
-  /** Hands over the GSF as typed; the caller parses, saves and reports problems. */
+  catalog: Catalog
+  /** GSF and values are handed over as typed; the caller parses, saves and reports. */
   onGsfChange: (useGroupId: number, text: string) => void
+  onValueChange: (rowKey: string, columnKey: string, text: string) => void
+  onReasonChange: (rowKey: string, columnKey: string, reason: string) => void
+  onAddRow: (rowKey: string) => void
+  onDeleteRow: (rowKey: string) => void
 }) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
+  const [focused, setFocused] = useState<{ rowKey: string; colId: string } | null>(null)
+  const [addingTo, setAddingTo] = useState<FlatRow | null>(null)
 
+  const allRows = useMemo(() => flatten(grid.rows, new Set()), [grid.rows])
   const rows = useMemo(() => flatten(grid.rows, collapsed), [grid.rows, collapsed])
+  const footer = useMemo(() => [footerRow(grid)], [grid])
 
   const toggle = (key: string) =>
     setCollapsed((prev) => {
@@ -77,130 +140,239 @@ export function CostGrid({
       return next
     })
 
-  const columnDefs = useMemo<ColDef<FlatRow>[]>(() => {
-    const rateColumn = (colKey: string, isModel: boolean): ColDef<FlatRow> => ({
-      colId: colKey,
-      // The model's own column is the answer being built, so give it a little more
-      // room than the comparables it averages.
-      width: isModel ? 190 : 160,
-      minWidth: 140,
-      type: 'rightAligned',
-      // Project names are long; wrap them rather than truncating a comparable's
-      // identity down to "Riverside Apartment…".
-      wrapHeaderText: true,
-      autoHeaderHeight: true,
-      cellClass: (p: CellClassParams<FlatRow>) =>
-        [
-          // `type: 'rightAligned'` sets a cellClass of its own, which ours would
-          // otherwise replace — so re-add its alignment class here.
-          'ag-right-aligned-cell',
-          'tabular-nums',
-          isModel ? 'cm-col-model' : '',
-          p.data?.kind === 'group' ? 'cm-group-0' : '',
-        ]
-          .filter(Boolean)
-          .join(' '),
-      valueGetter: (p: ValueGetterParams<FlatRow>) => p.data?.cells[colKey]?.costPerGsf ?? null,
-      valueFormatter: (p: { value: number | null }) => fmtRate(p.value),
-    })
+  const deleteRow = (row: FlatRow) => {
+    // Counted by the server: some may belong to a benchmark that isn't on screen any more.
+    if (!row.savedValues || window.confirm('Delete this row and the values typed into it?'))
+      onDeleteRow(row.key)
+  }
 
+  // The column definitions outlive any one render, so the Scope cell reaches its handlers
+  // through here instead of rebuilding every column whenever one changes.
+  const actions = useRef<ScopeActions>(null!)
+  actions.current = { toggle, add: setAddingTo, remove: deleteRow }
+
+  const columnDefs = useMemo<(ColDef<FlatRow> | ColGroupDef<FlatRow>)[]>(() => {
+    const benchmarks = grid.columns.filter((col) => col.kind === 'benchmark')
     return [
       {
         colId: 'scope',
         headerName: 'Scope',
         // The one thing that must stay on screen while you scroll across comparables.
         pinned: 'left',
-        width: 320,
-        minWidth: 280,
+        initialWidth: 300,
+        minWidth: 220,
         cellRenderer: ScopeCell,
-        cellRendererParams: { toggle },
-        cellClass: (p: CellClassParams<FlatRow>) => (p.data?.kind === 'group' ? 'cm-group-0' : ''),
+        cellRendererParams: { actions },
       },
-      // Benchmark columns first, then the cost model's own — the server hands the
-      // columns over in that order.
-      ...grid.columns.map((col) => {
-        const isModel = col.kind === 'model'
-        return {
-          ...rateColumn(col.key, isModel),
-          headerName: isModel ? `${col.label} $/GSF` : col.label,
-          headerTooltip: isModel
-            ? 'Averaged from the benchmarks to the left. A dash counts as $0 if that benchmark has the use group; otherwise it is left out.'
-            : [col.location, fmtMonthYear(col.dateCompleted), `${fmtInt(col.gsf)} GSF`]
-                .filter(Boolean)
-                .join(' · '),
-        }
-      }),
+      ...(benchmarks.length
+        ? [
+            {
+              headerName: 'Benchmarks, Cost/GSF',
+              children: benchmarks.map((col) => ({
+                ...valueColumn(col.key, false),
+                initialWidth: 150,
+                minWidth: 120,
+                // Project names are long; wrap them rather than truncating a comparable's
+                // identity down to "Riverside Apartment…".
+                wrapHeaderText: true,
+                autoHeaderHeight: true,
+                headerName: col.label,
+                headerTooltip: [
+                  col.location,
+                  fmtMonthYear(col.dateCompleted),
+                  `${fmtInt(col.gsf)} GSF`,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+              })),
+            },
+          ]
+        : []),
       {
-        ...modelColumn,
-        colId: GSF,
-        headerName: 'GSF',
-        headerTooltip:
-          'The new project’s square footage for each use group. Type a number to set it.',
-        width: 130,
-        minWidth: 110,
-        // Square footage belongs to the use group, so only its row takes one.
-        editable: (p) => p.data?.kind === 'group',
-        singleClickEdit: true,
-        cellEditor: 'agTextCellEditor',
-        cellDataType: false,
-        cellRenderer: GsfCell,
-        valueGetter: (p) => p.data?.gsf ?? null,
-      },
-      {
-        ...modelColumn,
-        colId: 'total',
-        headerName: 'Total',
-        headerTooltip: 'Cost/GSF × the use group’s GSF. Set a GSF to see it.',
-        width: 150,
-        minWidth: 130,
-        valueGetter: (p) => p.data?.total ?? null,
-        valueFormatter: (p) => fmtMoney(p.value),
+        headerName: grid.name,
+        // The answer being built stays in view however many comparables there are.
+        children: [
+          {
+            ...valueColumn(MODEL, true),
+            pinned: 'right',
+            headerName: 'Cost/GSF',
+            headerTooltip:
+              'Averaged from the benchmarks to the left. A dash counts as $0 if that benchmark has the use group; otherwise it is left out.',
+            initialWidth: 115,
+            minWidth: 100,
+          },
+          {
+            colId: GSF,
+            pinned: 'right',
+            headerName: 'GSF',
+            headerTooltip:
+              'The new project’s square footage for each use group. Type a number to set it.',
+            type: 'rightAligned',
+            cellClass: 'ag-right-aligned-cell tabular-nums cm-col-model',
+            initialWidth: 110,
+            minWidth: 100,
+            // Square footage belongs to the use group, so only its row takes one.
+            editable: (p) => p.data?.kind === 'group' && p.data.level === 0,
+            singleClickEdit: true,
+            cellEditor: 'agTextCellEditor',
+            cellDataType: false,
+            cellRenderer: GsfCell,
+            valueGetter: (p) => p.data?.gsf ?? null,
+          },
+          {
+            ...valueColumn(TOTAL, true),
+            pinned: 'right',
+            headerName: 'Total',
+            headerTooltip: 'Cost/GSF × the use group’s GSF. Set a GSF to see it.',
+            initialWidth: 130,
+            minWidth: 110,
+          },
+        ],
       },
     ]
-  }, [grid.columns])
+  }, [grid.columns, grid.name])
+
+  // What each cell held when its editor opened. An earlier save can land while a cell is
+  // open (type a Cost/GSF, Tab to Total) and change the value underneath it.
+  const openedWith = useRef(new Map<string, number | null>())
+  const onCellEditingStarted = (e: CellEditingStartedEvent<FlatRow>) => {
+    if (e.data) openedWith.current.set(`${e.data.key}|${e.column.getColId()}`, e.value ?? null)
+  }
 
   // The grid never edits its own rows (readOnlyEdit): it asks, and the saved value comes
   // back with the re-derived grid. A rejected edit therefore leaves the old number.
   const onCellEditRequest = (e: CellEditRequestEvent<FlatRow>) => {
-    const text = String(e.newValue ?? '')
-    if (text !== String(e.oldValue ?? '')) onGsfChange(e.data.useGroupId, text)
+    const colId = e.column.getColId()
+    const text = String(e.newValue ?? '').trim()
+    if (colId === GSF) {
+      if (text !== String(e.oldValue ?? '')) onGsfChange(e.data.useGroupId, text)
+      return
+    }
+    // Opening a cell and leaving it alone isn't an override, nor is clearing one that
+    // was never overridden.
+    const opened = openedWith.current.get(`${e.data.key}|${colId}`)
+    if (text === formatFor(colId)(opened) || (!text && !editIn(e.data, colId))) return
+    onValueChange(e.data.key, colId, text)
   }
 
-  // Enter/Space on a group row expands or collapses it, so the grouping is reachable
-  // without going back to the mouse.
   const onCellKeyDown = (e: CellKeyDownEvent<FlatRow>) => {
-    // In the GSF column those keys belong to editing.
-    if (e.column.getColId() === GSF) return
-    const key = (e.event as KeyboardEvent).key
-    if ((key === 'Enter' || key === ' ') && e.data?.hasChildren) {
-      e.event?.preventDefault()
-      toggle(e.data.key)
-    }
+    if (e.column.getColId() !== 'scope' || !e.data) return
+    const event = e.event as KeyboardEvent
+    // Everything the Scope column's buttons do, without going back to the mouse.
+    if ((event.key === 'Enter' || event.key === ' ') && e.data.hasChildren) toggle(e.data.key)
+    else if (event.key === '+' && e.data.kind === 'group') setAddingTo(e.data)
+    else if ((event.key === 'Delete' || event.key === 'Backspace') && e.data.custom)
+      deleteRow(e.data)
+    else return
+    event.preventDefault()
   }
+
+  const onCellFocused = (e: CellFocusedEvent<FlatRow>) => {
+    // Clicking into the bar below takes focus off the grid; keep showing the same cell.
+    if (e.rowIndex == null || !e.column) return
+    const row = e.rowPinned ? undefined : e.api.getDisplayedRowAtIndex(e.rowIndex)?.data
+    const colId = typeof e.column === 'string' ? e.column : e.column.getColId()
+    setFocused(row ? { rowKey: row.key, colId } : null)
+  }
+
+  const selected = focused && selectedEdit(grid, allRows, focused)
 
   return (
-    <div className="h-full w-full">
-      <AgGridReact<FlatRow>
-        theme={theme}
-        columnDefs={columnDefs}
-        rowData={rows}
-        getRowId={(p) => p.data.key}
-        getRowClass={(p) => (p.data?.kind === 'group' ? 'cm-group-0' : '')}
-        onCellKeyDown={onCellKeyDown}
-        readOnlyEdit
-        onCellEditRequest={onCellEditRequest}
-        stopEditingWhenCellsLoseFocus
-        tooltipShowDelay={300}
-        overlayNoRowsTemplate="No use groups in this cost model — pick some in the toolbar."
-        defaultColDef={{ suppressMovable: true, resizable: true, sortable: false }}
+    <div className="flex h-full w-full flex-col">
+      <div className="min-h-0 flex-1">
+        <AgGridReact<FlatRow>
+          theme={theme}
+          columnDefs={columnDefs}
+          rowData={rows}
+          pinnedBottomRowData={footer}
+          getRowId={(p) => p.data.key}
+          rowClassRules={rowClassRules}
+          onCellKeyDown={onCellKeyDown}
+          onCellFocused={onCellFocused}
+          animateRows={false}
+          readOnlyEdit
+          onCellEditingStarted={onCellEditingStarted}
+          onCellEditRequest={onCellEditRequest}
+          stopEditingWhenCellsLoseFocus
+          // A row can change in ways its values don't show, such as gaining a reason.
+          onRowDataUpdated={(e) => e.api.refreshCells({ force: true })}
+          tooltipShowDelay={300}
+          overlayNoRowsTemplate="No use groups in this cost model. Pick some in the toolbar."
+          defaultColDef={defaultColDef}
+        />
+      </div>
+      <EditBar
+        selected={selected}
+        onReason={(reason) => focused && onReasonChange(focused.rowKey, focused.colId, reason)}
+        onReset={() => focused && onValueChange(focused.rowKey, focused.colId, '')}
       />
+      {addingTo && (
+        <AddRowDialog
+          parent={addingTo}
+          existingKeys={new Set(allRows.map((r) => r.key))}
+          groupBy={grid.groupBy}
+          sortFields={catalog.sortFields}
+          sortCodes={catalog.sortCodes}
+          onClose={() => setAddingTo(null)}
+          onAdd={(rowKey) => {
+            // Open every group on the way down, so the new row is there to type into.
+            setCollapsed((prev) => new Set([...prev].filter((k) => !rowKey.startsWith(`${k}/`))))
+            setAddingTo(null)
+            onAddRow(rowKey)
+          }}
+        />
+      )}
     </div>
   )
 }
 
+/** Describes the selected cell for the bar under the grid, if it holds an override. */
+function selectedEdit(
+  grid: CostModelGrid,
+  rows: FlatRow[],
+  { rowKey, colId }: { rowKey: string; colId: string },
+): SelectedEdit | null {
+  const row = rows.find((r) => r.key === rowKey)
+  const edit = editIn(row, colId)
+  if (!row || !edit) return null
+  const column =
+    colId === TOTAL
+      ? 'Total'
+      : colId === MODEL
+        ? 'Cost/GSF'
+        : grid.columns.find((c) => c.key === colId)?.label
+  return {
+    id: `${rowKey}|${colId}`,
+    where: `${rowName(row)}, ${column}`,
+    edit,
+    format: formatFor(colId),
+  }
+}
+
+/** The footer, laid out as a row so it lines up under the columns it sums. */
+function footerRow({ summary }: CostModelGrid): FlatRow {
+  const partial = summary.total != null && summary.incomplete.length > 0
+  return {
+    key: 'footer',
+    level: 0,
+    kind: 'footer',
+    label: partial ? `Total so far (incomplete: ${summary.incomplete.join(', ')})` : 'Total',
+    description: null,
+    hasChildren: false,
+    collapsed: false,
+    cells: Object.fromEntries(
+      Object.entries(summary.costPerGsf).map(([key, costPerGsf]) => [key, { costPerGsf }]),
+    ),
+    useGroupId: 0,
+    gsf: summary.gsf,
+    total: summary.total,
+  }
+}
+
 /** The model's GSF, drawn as a field so it reads as editable even while empty. */
 function GsfCell({ data }: ICellRendererParams<FlatRow>) {
-  if (data?.kind !== 'group') return null
+  if (data?.kind === 'footer') return <>{fmtInt(data.gsf)}</>
+  if (data?.kind !== 'group' || data.level !== 0) return null
   return (
     <span className={data.gsf == null ? 'cm-gsf-field cm-gsf-empty' : 'cm-gsf-field'}>
       {data.gsf == null ? 'Set GSF' : fmtInt(data.gsf)}
@@ -208,19 +380,26 @@ function GsfCell({ data }: ICellRendererParams<FlatRow>) {
   )
 }
 
-type ScopeCellParams = ICellRendererParams<FlatRow> & { toggle: (key: string) => void }
+/** "0330 - Concrete" as one line; a use group is just its own name. */
+const rowName = (row: FlatRow) =>
+  row.description ? `${row.label} - ${row.description}` : row.label
 
-function ScopeCell({ data, toggle }: ScopeCellParams) {
+interface ScopeActions {
+  toggle: (key: string) => void
+  add: (row: FlatRow) => void
+  remove: (row: FlatRow) => void
+}
+type ScopeCellParams = ICellRendererParams<FlatRow> & { actions: { current: ScopeActions } }
+
+function ScopeCell({ data, actions }: ScopeCellParams) {
   if (!data) return null
-  // Label and detail read as one line: "0330 - Concrete". A use group section is just
-  // its own name, so it renders as "Apartments".
-  const text = data.description ? `${data.label} - ${data.description}` : data.label
+  const text = rowName(data)
   return (
     <div className="flex items-center" style={{ paddingLeft: data.level * 16 }}>
       {data.hasChildren ? (
         <button
           tabIndex={-1}
-          onClick={() => toggle(data.key)}
+          onClick={() => actions.current.toggle(data.key)}
           className="mr-1 grid h-4 w-4 shrink-0 place-items-center rounded hover:bg-black/5"
           aria-label={data.collapsed ? 'Expand' : 'Collapse'}
         >
@@ -234,9 +413,36 @@ function ScopeCell({ data, toggle }: ScopeCellParams) {
         // Keeps every label's left edge aligned, chevron or not.
         <span className="mr-1 inline-block w-4 shrink-0" />
       )}
-      <span className="truncate" title={text}>
+      <span className="min-w-0 flex-1 truncate" title={text}>
         {text}
       </span>
+      {data.custom && (
+        <span className="ml-1.5 shrink-0 rounded bg-[var(--color-secondary)] px-1.5 text-xs leading-5 text-[var(--color-muted-foreground)]">
+          Added
+        </span>
+      )}
+      {data.kind === 'group' && (
+        <button
+          tabIndex={-1}
+          onClick={() => actions.current.add(data)}
+          className="cm-row-btn"
+          aria-label={`Add a row to ${text}`}
+          title="Add a row"
+        >
+          <Plus className="h-3.5 w-3.5" />
+        </button>
+      )}
+      {data.custom && (
+        <button
+          tabIndex={-1}
+          onClick={() => actions.current.remove(data)}
+          className="cm-row-btn"
+          aria-label={`Delete ${text}`}
+          title="Delete this row"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      )}
     </div>
   )
 }
@@ -258,6 +464,9 @@ function flatten(rows: GridRow[], collapsed: Set<string>): FlatRow[] {
       useGroupId: row.useGroupId,
       gsf: row.gsf,
       total: row.total,
+      totalEdit: row.totalEdit,
+      custom: row.custom,
+      savedValues: row.savedValues,
     })
     if (!isCollapsed) row.children?.forEach(walk)
   }

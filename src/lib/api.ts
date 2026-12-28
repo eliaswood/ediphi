@@ -40,7 +40,7 @@ export const api = {
     http<CostModel>('/api/cost-models', { method: 'POST', body: JSON.stringify({ name }) }),
   getModel: (id: number) => http<CostModelGrid>(`/api/cost-models/${id}`),
   deleteModel: (id: number) => http<{ ok: true }>(`/api/cost-models/${id}`, { method: 'DELETE' }),
-  patchModel: (id: number, patch: { name?: string; groupBy?: string }) =>
+  patchModel: (id: number, patch: { name?: string; groupBy?: string[] }) =>
     http<CostModelGrid>(`/api/cost-models/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
 
   addEstimate: (id: number, estimateId: number) =>
@@ -58,5 +58,23 @@ export const api = {
     http<CostModelGrid>(`/api/cost-models/${id}/use-groups/${useGroupId}`, {
       method: 'PATCH',
       body: JSON.stringify(patch),
+    }),
+  /** Set a cell's value, its reason, or both. A null value removes the override. */
+  putOverride: (
+    id: number,
+    override: { rowKey: string; columnKey: string; value?: number | null; reason?: string },
+  ) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/overrides`, {
+      method: 'PUT',
+      body: JSON.stringify(override),
+    }),
+  addCustomRow: (id: number, rowKey: string) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/custom-rows`, {
+      method: 'POST',
+      body: JSON.stringify({ rowKey }),
+    }),
+  deleteCustomRow: (id: number, rowKey: string) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/custom-rows?rowKey=${encodeURIComponent(rowKey)}`, {
+      method: 'DELETE',
     }),
 }
