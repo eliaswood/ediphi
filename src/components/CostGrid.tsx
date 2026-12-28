@@ -52,6 +52,7 @@ interface FlatRow {
   totalEdit?: CellEdit
   custom?: boolean
   savedValues?: number
+  blank?: boolean
 }
 
 // Column ids match the keys the server stores overrides under: a benchmark's id, 'model'
@@ -211,8 +212,9 @@ export function CostGrid({
             cellClass: 'ag-right-aligned-cell tabular-nums cm-col-model',
             initialWidth: 110,
             minWidth: 100,
-            // Square footage belongs to the use group, so only its row takes one.
-            editable: (p) => p.data?.kind === 'group' && p.data.level === 0,
+            // Square footage belongs to the use group, so only its row takes one. The Blank
+            // row's is the sum of theirs.
+            editable: (p) => p.data?.kind === 'group' && p.data.level === 0 && !p.data.blank,
             singleClickEdit: true,
             cellEditor: 'agTextCellEditor',
             cellDataType: false,
@@ -373,6 +375,7 @@ function footerRow({ summary }: CostModelGrid): FlatRow {
 function GsfCell({ data }: ICellRendererParams<FlatRow>) {
   if (data?.kind === 'footer') return <>{fmtInt(data.gsf)}</>
   if (data?.kind !== 'group' || data.level !== 0) return null
+  if (data.blank) return <span title="Every use group’s GSF added up">{fmtInt(data.gsf)}</span>
   return (
     <span className={data.gsf == null ? 'cm-gsf-field cm-gsf-empty' : 'cm-gsf-field'}>
       {data.gsf == null ? 'Set GSF' : fmtInt(data.gsf)}
@@ -467,6 +470,7 @@ function flatten(rows: GridRow[], collapsed: Set<string>): FlatRow[] {
       totalEdit: row.totalEdit,
       custom: row.custom,
       savedValues: row.savedValues,
+      blank: row.blank,
     })
     if (!isCollapsed) row.children?.forEach(walk)
   }

@@ -9,12 +9,12 @@ Requirements come from `pm_notes/product_brief.md`; update this file as each tas
 | --- | ---------------------------------------------------- | ------------------------------------------------------------- | ---------- |
 | 1   | Check and fix the grid's existing numbers            | Done                                                          |            |
 | 2   | Choose use groups, set GSF, derive Total             | Done: [PR 2](https://github.com/eliaswood/ediphi/pull/2)      |            |
-| 3   | Group more than one level deep (e.g. UF1 > MF1)      | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) |            |
-| 4   | Override model and benchmark cells                   | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3          |
-| 5   | Add and delete custom rows                           | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3, 4       |
-| 6   | Footer summaries                                     | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 2, 4, 5    |
-| 7   | Keep Total on screen; benchmark picker as a dropdown | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) |            |
-| 8   | Show costs that have no use group ("Blank" row)      | Paused: open question 1                                       |            |
+| 3   | Group more than one level deep (e.g. UF1 > MF1)      | Done: [PR 4](https://github.com/eliaswood/ediphi/pull/4)      |            |
+| 4   | Override model and benchmark cells                   | Done: [PR 4](https://github.com/eliaswood/ediphi/pull/4)      | 3          |
+| 5   | Add and delete custom rows                           | Done: [PR 4](https://github.com/eliaswood/ediphi/pull/4)      | 3, 4       |
+| 6   | Footer summaries                                     | Done: [PR 4](https://github.com/eliaswood/ediphi/pull/4)      | 2, 4, 5    |
+| 7   | Keep Total on screen; benchmark picker as a dropdown | Done: [PR 4](https://github.com/eliaswood/ediphi/pull/4)      |            |
+| 8   | Show costs that have no use group ("Blank" row)      | In review: [PR 5](https://github.com/eliaswood/ediphi/pull/5) |            |
 | 9   | `SUBMISSION.md`, video, `npm run zip`                | To do                                                         | all        |
 
 ## Decisions
@@ -34,13 +34,15 @@ Requirements come from `pm_notes/product_brief.md`; update this file as each tas
   take an optional reason.
 - **Footer:** Total is summed. Cost/GSF is total cost ÷ total GSF, never a sum of rates
   across use groups. It says so when an included use group has no Total.
+- **Costs with no use group** go in a "Blank" row over the whole building's GSF, averaged
+  only over the benchmarks that list them. The row can't be unticked; type $0 over its value
+  to leave it out.
 
 ## Open questions
 
-1. **Costs with no use group.** Three benchmarks each carry one "General Conditions &
-   Insurance" line (about 6.5% of project cost) that the grid leaves out. Proposal: show it
-   as a "Blank" row over the whole building's GSF, averaged only over the benchmarks that
-   have it.
+1. **For the PM:** two benchmarks list no costs outside a use group. Did those projects have
+   none, or are they priced into other lines? If "none", they should count as $0 in the
+   Blank row's average.
 2. **For the PM:** does a code missing from a benchmark mean "not in the project" or
    "priced under another code"? No number depends on it yet: in the seed data, every
    benchmark prices every code in the use groups it has.

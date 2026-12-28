@@ -99,6 +99,9 @@ as a runway, not a reference: keep it, rework it, or throw it away.
   the new project's GSF. A use group that's left out keeps its GSF.
 - **Total** — the model's Cost/GSF × the use group's GSF, from the unrounded rate. It
   stays a dash until there's a GSF and a rate.
+- **Costs with no use group** — such as general conditions and insurance, in a "Blank" row
+  at the bottom. They're measured against the whole building's GSF and averaged over the
+  benchmarks that list them.
 - **Overrides** — type over any lowest-level cell: a benchmark's Cost/GSF, or the model's
   Cost/GSF or Total. The original stays visible in the bar under the grid
   (`src/components/EditBar.tsx`), with room for a reason.
@@ -113,9 +116,6 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 
 The grid's numbers are tested in `server/costModel.test.ts` against figures worked out
 independently from `seed_data.json`.
-
-**Known gap:** three benchmarks each have one line item with no use group (General Conditions
-& Insurance), which the grid leaves out. See `PLAN.md`.
 
 ## Where to start
 
