@@ -89,13 +89,34 @@ body {
   background-color: hsl(221 83% 98%);
 }
 
-/* On a group row the group shading wins, so the bands read as continuous. */
-.cm-group-0 .cm-col-model,
-.cm-group-1 .cm-col-model {
+/* On a use group's row the group shading wins, so the bands read as continuous. */
+.cm-group-0 .cm-col-model {
   background-color: transparent;
 }
 
-/* A use group's GSF: outlined like an input, dashed until it has a value. */
+/* The tint runs up through the headers, and a firmer line marks where the model starts.
+   It's see-through because that line is drawn behind the header cells. */
+.cm-head-model {
+  background-color: hsl(221 83% 53% / 0.05);
+}
+.ag-grid-pinned-right-cells,
+.ag-cell-first-right-pinned {
+  --ag-pinned-column-border: solid 1px hsl(220 13% 76%);
+}
+
+/* That line is enough at the seam: drop the group headers' resize handles, and only the
+   mark on the first column's, which still drags. */
+.cm-head-group .ag-header-cell-resize,
+.ag-header-cell-first-right-pinned .ag-header-cell-resize::after {
+  display: none;
+}
+
+/* Each group's name sits over the middle of the columns it covers. */
+.cm-head-group .ag-header-group-cell-label {
+  justify-content: center;
+}
+
+/* A use group's GSF: outlined like an input, fainter until it has a value. */
 .cm-gsf-field {
   display: inline-block;
   width: 100%;
@@ -110,7 +131,7 @@ body {
   border-color: var(--color-ring);
 }
 .cm-gsf-empty {
-  border-style: dashed;
+  border-color: hsl(220 13% 88%);
   font-weight: 400;
   color: var(--color-muted-foreground);
 }
