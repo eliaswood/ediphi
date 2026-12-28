@@ -18,9 +18,9 @@
 
 ## What you would do next if you had more time
 
-- **Owner-ready PDF with ranges.** Lindsey's last steps are turning figures into ranges ("$700–900k for Concrete") and emailing a PDF, so v1 stops just short of her finish line. I'd add an optional low/high to each row, then export a summary at a chosen level of detail, leaving out benchmark names and internal notes by default.
+- **Owner-ready PDF with ranges.** Lindsey's last steps are turning figures into ranges ("$700–900k for Concrete") and emailing a PDF, so v1 stops just short of the finish line. I'd add an optional low/high to each row, then export a summary at a chosen level of detail, leaving out benchmark names and internal notes by default.
 - **Fairer comparisons, then average or max per category.** Alex adjusts for inflation and region, and Sarah wants the highest benchmark for risky scopes. Order matters: Harborview (San Francisco) is the highest in every bid package, so max alone would just pick San Francisco prices. Each cell would show its original rate, adjustment and rule.
-- **A review trail seniors can trust.** I'd add change history with undo (Peter), one list of every override and its reason (Lindsey, Alex), and a saved copy of benchmark numbers in each model. Models read the shared benchmark data today, so a future edit to it would move old totals, which is exactly what Lindsey said would make her quit a tool.
+- **A review trail seniors can trust.** I'd add change history with undo (Peter), one list of every override and its reason (Lindsey, Alex), and a saved copy of benchmark numbers in each model. Models read the shared benchmark data today, so a future edit to it would move old totals, which is exactly what Lindsey said would make them quit a tool.
 
 ---
 
