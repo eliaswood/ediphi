@@ -121,6 +121,8 @@ export interface GridRow {
   custom?: boolean
   /** Custom rows: values saved on it, including for benchmarks since taken out of the model. */
   savedValues?: number
+  /** The "Blank" row: costs no use group carries, so its GSF is the whole building's. */
+  blank?: boolean
   children?: GridRow[]
 }
 

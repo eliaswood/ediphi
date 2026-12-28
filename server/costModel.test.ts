@@ -78,12 +78,15 @@ function assertClose(actual: number | null, expected: number | null, tolerance: 
 // thousands of dollars once multiplied by a GSF.
 const TOLERANCE = 1e-9
 
+const useGroupRows = (rows: GridRow[]) => rows.filter((r) => !r.blank)
+
 for (const groupBy of GROUPINGS) {
   test(`use group rows report cost ÷ square footage, grouped by ${groupBy}`, () => {
     const ids = [1, 2, 3, 4, 5]
     const grid = buildGrid(inputFor(ids, groupBy))
-    assert.equal(grid.rows.length, 4)
-    for (const row of grid.rows) {
+    const rows = useGroupRows(grid.rows)
+    assert.equal(rows.length, 4)
+    for (const row of rows) {
       const rates = ids.map((id) => expectedRate(id, row.label))
       ids.forEach((id, i) => assertClose(row.cells[id].costPerGsf, rates[i], TOLERANCE))
 
@@ -167,8 +170,9 @@ for (const groupBy of GROUPINGS) {
       gsf: 37_501 * (i + 1),
     }))
     const grid = buildGrid(inputFor(ids, groupBy, modelUseGroups))
-    assert.equal(grid.rows.length, seed.use_groups.length)
-    for (const row of grid.rows) {
+    const rows = useGroupRows(grid.rows)
+    assert.equal(rows.length, seed.use_groups.length)
+    for (const row of rows) {
       const gsf = modelUseGroups.find((m: any) => m.useGroupId === row.useGroupId).gsf
       const present = ids
         .map((id) => expectedRate(id, row.label))
@@ -398,9 +402,8 @@ test('the footer is dollars over square feet, not a sum of rates', () => {
     const grid = buildGrid(inputFor(ids, groupBy, allGsf))
     for (const id of ids) {
       const e = seed.benchmarked_estimates.find((b: any) => b.id === id)
-      const cost = e.line_items
-        .filter((li: any) => li.use_group_instance_id != null)
-        .reduce((n: number, li: any) => n + li.total, 0)
+      // Every line item, with or without a use group: the footer is the whole project.
+      const cost = e.line_items.reduce((n: number, li: any) => n + li.total, 0)
       const sqft = e.use_group_instances.reduce((n: number, i: any) => n + i.sqft, 0)
       assertClose(grid.summary.costPerGsf[id], cost / sqft, TOLERANCE)
     }
@@ -412,8 +415,9 @@ test('the footer is dollars over square feet, not a sum of rates', () => {
 })
 
 test('the footer names the use groups its Total is missing', () => {
+  // Neither 2 nor 4 has costs outside a use group, so there's no Blank row in the way.
   const grid = buildGrid(
-    inputFor([1, 2], 'uf1', [{ useGroupId: useGroupId('Apartments'), included: true, gsf: GSF }]),
+    inputFor([2, 4], 'uf1', [{ useGroupId: useGroupId('Apartments'), included: true, gsf: GSF }]),
   )
   assert.ok(!grid.summary.incomplete.includes('Apartments'))
   assert.ok(grid.summary.incomplete.includes('Retail'))
@@ -447,4 +451,69 @@ test('a custom row can join an Unclassified group, but only one that exists', ()
     'ug:9/uf1:a/mf1:b',
   ])
     assert.equal(can(bad), false)
+})
+
+// ── Costs with no use group ─────────────────────────────────────────────────
+const blankRow = (grid: { rows: GridRow[] }) => grid.rows.find((r) => r.blank)
+/** A benchmark's costs outside any use group, over its whole building. */
+const blankRate = (id: number) => {
+  const e = seed.benchmarked_estimates.find((b: any) => b.id === id)
+  const cost = e.line_items
+    .filter((li: any) => li.use_group_instance_id == null)
+    .reduce((n: number, li: any) => n + li.total, 0)
+  return cost / e.use_group_instances.reduce((n: number, i: any) => n + i.sqft, 0)
+}
+
+test('costs with no use group are spread over the whole building', () => {
+  for (const groupBy of ['bid_package', 'uf1,mf1']) {
+    const grid = buildGrid(inputFor([1, 2, 3, 4, 5], groupBy, allGsf))
+    const row = blankRow(grid)!
+    assert.equal(grid.rows.at(-1), row)
+    for (const id of [1, 3, 5]) assertClose(row.cells[id].costPerGsf, blankRate(id), TOLERANCE)
+    // The benchmarks that list no such costs sit out, rather than counting as $0.
+    for (const id of [2, 4]) assert.equal(row.cells[id].costPerGsf, null)
+    const average = (blankRate(1) + blankRate(3) + blankRate(5)) / 3
+    assertClose(row.cells.model.costPerGsf, average, TOLERANCE)
+
+    const buildingGsf = GSF * seed.use_groups.length
+    assert.equal(row.gsf, buildingGsf)
+    assertClose(row.total, average * buildingGsf, 1e-4)
+    // The footer adds its dollars without counting the same square feet twice.
+    assert.equal(grid.summary.gsf, buildingGsf)
+    assertClose(grid.summary.costPerGsf.model, grid.summary.total! / buildingGsf, TOLERANCE)
+  }
+})
+
+test('the Blank row follows the use groups in the model', () => {
+  const some = allGsf.map((u: any) => ({
+    ...u,
+    included: u.useGroupId === useGroupId('Apartments'),
+  }))
+  const grid = buildGrid(inputFor([3], 'uf1', some))
+  const apartments = grid.rows.find((r) => r.label === 'Apartments')!
+  assert.equal(blankRow(grid)!.gsf, GSF)
+  // A smaller scope carries its share of the building's costs, not all of them.
+  for (const col of ['3', 'model'])
+    assertClose(
+      grid.summary.costPerGsf[col],
+      apartments.cells[col].costPerGsf! + blankRate(3),
+      TOLERANCE,
+    )
+
+  const none = allGsf.map((u: any) => ({ ...u, included: false }))
+  assert.deepEqual(buildGrid(inputFor([3], 'uf1', none)).rows, [])
+  // No GSF yet: a rate, but no Total.
+  assert.equal(blankRow(buildGrid(inputFor([3], 'uf1')))!.total, null)
+})
+
+test('the Blank row takes overrides, and only shows when it has something in it', () => {
+  assert.equal(blankRow(buildGrid(inputFor([2, 4], 'uf1', allGsf))), undefined)
+
+  const { key } = blankRow(buildGrid(inputFor([1], 'uf1', allGsf)))!.children![0]
+  const typed = (ids: number[]) =>
+    buildGrid({ ...inputFor(ids, 'uf1', allGsf), overrides: [override(key, 'model', 0)] })
+  const before = buildGrid(inputFor([1], 'uf1', allGsf))
+  assertClose(typed([1]).summary.total, before.summary.total! - blankRow(before)!.total!, 1e-4)
+  // It outlives the benchmark it came from, like any value typed by hand.
+  assert.equal(blankRow(typed([2]))!.children![0].cells.model.costPerGsf, 0)
 })

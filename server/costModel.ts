@@ -29,6 +29,8 @@ import {
 const MODEL = 'model'
 /** The column key an overridden Total is stored under. */
 const TOTAL = 'total'
+/** Stands in for a use group id on the "Blank" row. Real ids start at 1. */
+const NO_USE_GROUP = 0
 
 export interface InstanceRow {
   id: number
@@ -91,6 +93,8 @@ interface UseGroupSection {
   sqftByEstimate: Map<number, number>
   /** The cost model's own square footage for it, once the estimator has set one. */
   gsf: number | null
+  /** Costs that belong to no use group, measured against the whole building. */
+  blank?: boolean
 }
 
 export function buildGrid(input: BuildGridInput): CostModelGrid {
@@ -120,15 +124,27 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
   // use group that instance belongs to.
   const itemsByUseGroup = new Map<number, LineItemRow[]>()
   for (const li of lineItems) {
-    // A line item with no use group instance (the "Blank" group) has no square footage
-    // to normalize against, so it can't be compared as a Cost/GSF and is left out.
-    if (li.useGroupInstanceId == null) continue
-    const useGroupId = instanceById.get(li.useGroupInstanceId)?.useGroupId
+    const useGroupId =
+      li.useGroupInstanceId == null
+        ? NO_USE_GROUP
+        : instanceById.get(li.useGroupInstanceId)?.useGroupId
     if (useGroupId == null) continue
     const list = itemsByUseGroup.get(useGroupId)
     if (list) list.push(li)
     else itemsByUseGroup.set(useGroupId, [li])
   }
+
+  // Costs with no use group (general conditions, insurance) serve the whole building, so
+  // that's the square footage they're spread over. Only benchmarks that list such costs
+  // get one: for the rest we can't tell "none" from "priced into other lines", so they sit
+  // out of the average rather than counting as $0.
+  const buildingSqft = (estimateId: number) =>
+    useGroupInstances.filter((i) => i.estimateId === estimateId).reduce((n, i) => n + i.sqft, 0)
+  const blankItems = itemsByUseGroup.get(NO_USE_GROUP) ?? []
+  sqftByUseGroup.set(
+    NO_USE_GROUP,
+    new Map(blankItems.map((li) => [li.estimateId, buildingSqft(li.estimateId)])),
+  )
 
   // The use groups the estimator chose, not whichever the benchmarks happen to carry:
   // one with nothing to compare against still needs a row to hold its GSF.
@@ -148,9 +164,7 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
       label: e.name,
       location: e.location,
       dateCompleted: e.dateCompleted,
-      gsf: useGroupInstances
-        .filter((i) => i.estimateId === e.id)
-        .reduce((sum, i) => sum + i.sqft, 0),
+      gsf: buildingSqft(e.id),
     })),
     { key: MODEL, kind: 'model', label: costModel.name },
   ]
@@ -179,6 +193,20 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
       )
     })
     .map(([rowKey]) => rowKey)
+
+  // Shown when there's something in it, below the use groups it's spread across.
+  const blankKey = `ug:${NO_USE_GROUP}/`
+  if (
+    sections.length &&
+    (blankItems.length || [...addedKeys, ...keptKeys].some((key) => key.startsWith(blankKey)))
+  )
+    sections.push({
+      useGroupId: NO_USE_GROUP,
+      label: 'Blank',
+      sqftByEstimate: sqftByUseGroup.get(NO_USE_GROUP)!,
+      gsf: sumPresent(sections.map((s) => s.gsf)),
+      blank: true,
+    })
 
   const rows = sections.map((section) => {
     const leaves = new Map<string, Leaf>()
@@ -244,9 +272,17 @@ function buildSectionRow(args: RowArgs): GridRow {
   const key = `ug:${section.useGroupId}`
   return {
     // The use group names itself; there's no one benchmark behind the row to credit.
-    ...groupRow(key, 0, section.label, null, buildCodeRows(args, leaves, 0, key), columnKeys),
+    ...groupRow(
+      key,
+      0,
+      section.label,
+      section.blank ? 'No use group' : null,
+      buildCodeRows(args, leaves, 0, key),
+      columnKeys,
+    ),
     useGroupId: section.useGroupId,
     gsf: section.gsf,
+    blank: section.blank,
   }
 }
 
@@ -414,37 +450,52 @@ function sumPresent(values: (number | null | undefined)[]): number | null {
   return present.length ? present.reduce((sum, v) => sum + v, 0) : null
 }
 
-/** The footer: what each column comes to across every use group in the model. */
+/**
+ * The footer: what each column comes to across every use group in the model. The Blank row
+ * covers the same square feet as the use groups, not more of them, so its Cost/GSF is added
+ * on top and its GSF is never counted again.
+ */
 function buildSummary(
-  rows: GridRow[],
+  allRows: GridRow[],
   sections: UseGroupSection[],
   estimates: BuildGridInput['estimates'],
 ): GridSummary {
+  const blank = allRows.find((row) => row.blank)
+  const rows = allRows.filter((row) => !row.blank)
+  const plusBlank = (rate: number | null, blankRate: number | null | undefined) =>
+    rate != null ? rate + (blankRate ?? 0) : null
+
   const costPerGsf: Record<string, number | null> = {}
   for (const e of estimates) {
     // Back to dollars before adding up: a rate over 90,000 SF of apartments and one over
     // 5,000 SF of retail can't be summed or averaged as they stand.
-    const sqft = sumPresent(sections.map((s) => s.sqftByEstimate.get(e.id)))
+    const sqft = sumPresent(rows.map((_, i) => sections[i].sqftByEstimate.get(e.id)))
     const cost = sumPresent(
       rows.map((row, i) => {
         const rate = row.cells[String(e.id)]?.costPerGsf
         return rate != null ? rate * (sections[i].sqftByEstimate.get(e.id) ?? 0) : null
       }),
     )
-    costPerGsf[String(e.id)] = sqft && cost != null ? cost / sqft : null
+    costPerGsf[String(e.id)] = plusBlank(
+      sqft && cost != null ? cost / sqft : null,
+      blank?.cells[String(e.id)]?.costPerGsf,
+    )
   }
 
   const priced = rows.filter((row) => row.total != null)
-  const total = sumPresent(priced.map((row) => row.total))
+  const useGroupTotal = sumPresent(priced.map((row) => row.total))
   const pricedGsf = priced.every((row) => row.gsf != null)
     ? sumPresent(priced.map((row) => row.gsf))
     : null
-  costPerGsf[MODEL] = total != null && pricedGsf ? total / pricedGsf : null
+  costPerGsf[MODEL] = plusBlank(
+    useGroupTotal != null && pricedGsf ? useGroupTotal / pricedGsf : null,
+    blank?.total != null && blank.gsf ? blank.total / blank.gsf : null,
+  )
 
   return {
     costPerGsf,
     gsf: sumPresent(rows.map((row) => row.gsf)),
-    total,
+    total: sumPresent([useGroupTotal, blank?.total]),
     // A Total typed before there's a GSF prices one row, not the use group around it.
     incomplete: rows.filter((row) => row.total == null || row.gsf == null).map((row) => row.label),
   }
