@@ -29,6 +29,9 @@ test('reseeding is repeatable and leaves cost models intact', async () => {
     .returning()
     .get()
   db.insert(schema.costModelEstimates).values({ costModelId: model.id, estimateId: 1 }).run()
+  db.insert(schema.costModelUseGroups)
+    .values({ costModelId: model.id, useGroupId: 1, included: false, gsf: 50_000 })
+    .run()
 
   const lineItemCount = db.select().from(schema.lineItems).all().length
   seedBenchmarks(db, { reset: true })
@@ -37,4 +40,7 @@ test('reseeding is repeatable and leaves cost models intact', async () => {
   assert.equal(db.select().from(schema.lineItems).all().length, lineItemCount)
   assert.equal(db.select().from(schema.costModels).all().length, 1)
   assert.equal(db.select().from(schema.costModelEstimates).all().length, 1)
+  assert.deepEqual(db.select().from(schema.costModelUseGroups).all(), [
+    { costModelId: model.id, useGroupId: 1, included: false, gsf: 50_000 },
+  ])
 })

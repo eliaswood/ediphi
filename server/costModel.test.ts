@@ -8,7 +8,11 @@ import { buildGrid, type BuildGridInput } from './costModel'
 const seed = JSON.parse(readFileSync(new URL('../seed_data.json', import.meta.url), 'utf8'))
 const GROUPINGS = ['bid_package', 'uf1', 'mf1']
 
-function inputFor(estimateIds: number[], groupBy: string): BuildGridInput {
+function inputFor(
+  estimateIds: number[],
+  groupBy: string,
+  modelUseGroups: BuildGridInput['modelUseGroups'] = [],
+): BuildGridInput {
   const chosen = seed.benchmarked_estimates.filter((e: any) => estimateIds.includes(e.id))
   return {
     costModel: { id: 1, name: 'Test model', groupBy },
@@ -19,6 +23,7 @@ function inputFor(estimateIds: number[], groupBy: string): BuildGridInput {
       dateCompleted: e.date_completed,
     })),
     useGroups: seed.use_groups,
+    modelUseGroups,
     useGroupInstances: chosen.flatMap((e: any) =>
       e.use_group_instances.map((i: any) => ({
         id: i.id,
@@ -126,6 +131,7 @@ test('a code one benchmark lacks stays blank there but averages in as $0', () =>
       { id: 1, name: 'Apartments' },
       { id: 2, name: 'Retail' },
     ],
+    modelUseGroups: [],
     // Estimate 3 has no apartments at all, so it must not count toward them.
     useGroupInstances: [instance(1, 1), instance(2, 1), instance(3, 2)],
     lineItems: [lineItem(1, 1000, 'x'), lineItem(2, 2000, 'y'), lineItem(3, 500, 'x')],
@@ -142,4 +148,73 @@ test('a code one benchmark lacks stays blank there but averages in as $0', () =>
   assert.equal(x.cells.model.costPerGsf, 5)
   assert.equal(y.cells.model.costPerGsf, 10)
   assert.equal(apartments.cells.model.costPerGsf, 15)
+})
+
+const useGroupId = (name: string): number => seed.use_groups.find((u: any) => u.name === name).id
+
+for (const groupBy of GROUPINGS) {
+  test(`Total is the average rate × the model's GSF, grouped by ${groupBy}`, () => {
+    const ids = [1, 2, 3, 4, 5]
+    const modelUseGroups = seed.use_groups.map((u: any, i: number) => ({
+      useGroupId: u.id,
+      included: true,
+      gsf: 37_501 * (i + 1),
+    }))
+    const grid = buildGrid(inputFor(ids, groupBy, modelUseGroups))
+    assert.equal(grid.rows.length, seed.use_groups.length)
+    for (const row of grid.rows) {
+      const gsf = modelUseGroups.find((m: any) => m.useGroupId === row.useGroupId).gsf
+      const present = ids
+        .map((id) => expectedRate(id, row.label))
+        .filter((r): r is number => r != null)
+      const average = present.reduce((a, b) => a + b, 0) / present.length
+
+      assert.equal(row.gsf, gsf)
+      // A hundredth of a cent on millions of dollars: any rounded rate would miss it.
+      assertClose(row.total, average * gsf, 1e-4)
+      const childSum = row.children!.reduce((sum, child) => sum + child.total!, 0)
+      assert.equal(row.total, childSum)
+    }
+  })
+}
+
+test('a use group left out of the model has no section', () => {
+  const all = buildGrid(inputFor([1, 2], 'uf1'))
+  const without = buildGrid(
+    inputFor([1, 2], 'uf1', [{ useGroupId: useGroupId('Retail'), included: false, gsf: 9000 }]),
+  )
+  assert.deepEqual(
+    without.rows.map((r) => r.label),
+    all.rows.map((r) => r.label).filter((label) => label !== 'Retail'),
+  )
+  // Its GSF is remembered for when it's put back.
+  const retail = without.useGroups.find((u) => u.name === 'Retail')!
+  assert.deepEqual([retail.included, retail.gsf], [false, 9000])
+})
+
+test('a use group with no GSF has a rate but no Total, not $0', () => {
+  const grid = buildGrid(
+    inputFor([1, 2], 'uf1', [{ useGroupId: useGroupId('Retail'), included: true, gsf: 9000 }]),
+  )
+  const apartments = grid.rows.find((r) => r.label === 'Apartments')!
+  assert.notEqual(apartments.cells.model.costPerGsf, null)
+  assert.equal(apartments.gsf, null)
+  assert.equal(apartments.total, null)
+  assert.ok(apartments.children!.every((c) => c.total === null))
+  // One use group's GSF never leaks into another's.
+  assert.notEqual(grid.rows.find((r) => r.label === 'Retail')!.total, null)
+})
+
+test('a use group no benchmark carries still gets a row, with no Total', () => {
+  // Parkline (1) has no retail.
+  const grid = buildGrid(
+    inputFor([1], 'uf1', [{ useGroupId: useGroupId('Retail'), included: true, gsf: 9000 }]),
+  )
+  const retail = grid.rows.find((r) => r.label === 'Retail')!
+  assert.equal(retail.gsf, 9000)
+  assert.equal(retail.cells.model.costPerGsf, null)
+  assert.equal(retail.total, null)
+  assert.deepEqual(retail.children, [])
+  // The same holds before any benchmark is picked at all.
+  assert.equal(buildGrid(inputFor([], 'uf1')).rows.length, seed.use_groups.length)
 })

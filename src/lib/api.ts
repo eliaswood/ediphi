@@ -13,7 +13,11 @@ async function http<T>(url: string, init?: RequestInit): Promise<T> {
     ...init,
     headers: init?.body ? { 'content-type': 'application/json', ...init?.headers } : init?.headers,
   })
-  if (!res.ok) throw new Error(`${init?.method ?? 'GET'} ${url} → ${res.status}`)
+  if (!res.ok) {
+    // The API explains a rejected write as { error }; fall back to the bare status.
+    const body = await res.json().catch(() => null)
+    throw new Error(body?.error ?? `${init?.method ?? 'GET'} ${url} → ${res.status}`)
+  }
   return res.json() as Promise<T>
 }
 
@@ -46,4 +50,13 @@ export const api = {
     }),
   removeEstimate: (id: number, estimateId: number) =>
     http<CostModelGrid>(`/api/cost-models/${id}/estimates/${estimateId}`, { method: 'DELETE' }),
+  patchUseGroup: (
+    id: number,
+    useGroupId: number,
+    patch: { included?: boolean; gsf?: number | null },
+  ) =>
+    http<CostModelGrid>(`/api/cost-models/${id}/use-groups/${useGroupId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    }),
 }

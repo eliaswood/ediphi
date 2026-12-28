@@ -6,7 +6,7 @@
 // Rates are carried at full precision and rounded only for display (fmtRate in
 // src/lib/utils.ts), so they still foot after being summed or multiplied by a GSF.
 
-import type { CostModelGrid, GridCell, GridColumn, GridRow } from '../shared/types'
+import type { CostModelGrid, GridCell, GridColumn, GridRow, ModelUseGroup } from '../shared/types'
 
 /** Which line-item column carries the sort code for each sort field. */
 const FIELD_TO_CODE_COLUMN = {
@@ -43,6 +43,8 @@ export interface BuildGridInput {
   estimates: { id: number; name: string; location: string | null; dateCompleted: string | null }[]
   /** The tenant's use groups — the vocabulary the grid's top level is expressed in. */
   useGroups: { id: number; name: string }[]
+  /** The model's stored choices. A use group with no entry is included, with no GSF. */
+  modelUseGroups: { useGroupId: number; included: boolean; gsf: number | null }[]
   /** Every use group instance of those benchmarks. */
   useGroupInstances: InstanceRow[]
   /** Every line item of those benchmarks. */
@@ -66,6 +68,8 @@ interface UseGroupSection {
   label: string
   /** Square footage this use group carries in each benchmark — the column's denominator. */
   sqftByEstimate: Map<number, number>
+  /** The cost model's own square footage for it, once the estimator has set one. */
+  gsf: number | null
 }
 
 export function buildGrid(input: BuildGridInput): CostModelGrid {
@@ -74,7 +78,15 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
     costModel.groupBy in FIELD_TO_CODE_COLUMN ? costModel.groupBy : 'bid_package'
   ) as SortFieldKey
 
-  const useGroupName = new Map(useGroups.map((u) => [u.id, u.name]))
+  const stored = new Map(input.modelUseGroups.map((m) => [m.useGroupId, m]))
+  const modelUseGroups: ModelUseGroup[] = useGroups
+    .map((u) => ({
+      id: u.id,
+      name: u.name,
+      included: stored.get(u.id)?.included ?? true,
+      gsf: stored.get(u.id)?.gsf ?? null,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name))
   const instanceById = new Map(useGroupInstances.map((inst) => [inst.id, inst]))
 
   // Roll the instances up: square footage per use group, per benchmark.
@@ -99,16 +111,16 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
     else itemsByUseGroup.set(useGroupId, [li])
   }
 
-  // Only the use groups the chosen benchmarks actually carry. The brief has the
-  // estimator choosing this set themselves, which is what turns this into a stored
-  // decision rather than something derived from whichever benchmarks are toggled on.
-  const sections: UseGroupSection[] = [...sqftByUseGroup.entries()]
-    .map(([useGroupId, sqftByEstimate]) => ({
-      useGroupId,
-      label: useGroupName.get(useGroupId) ?? 'Unknown',
-      sqftByEstimate,
+  // The use groups the estimator chose, not whichever the benchmarks happen to carry:
+  // one with nothing to compare against still needs a row to hold its GSF.
+  const sections: UseGroupSection[] = modelUseGroups
+    .filter((u) => u.included)
+    .map((u) => ({
+      useGroupId: u.id,
+      label: u.name,
+      sqftByEstimate: sqftByUseGroup.get(u.id) ?? new Map(),
+      gsf: u.gsf,
     }))
-    .sort((a, b) => a.label.localeCompare(b.label))
 
   const columns: GridColumn[] = [
     ...estimates.map((e) => ({
@@ -136,7 +148,14 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
     }),
   )
 
-  return { id: costModel.id, name: costModel.name, groupBy, columns, rows }
+  return {
+    id: costModel.id,
+    name: costModel.name,
+    groupBy,
+    useGroups: modelUseGroups,
+    columns,
+    rows,
+  }
 }
 
 interface RowArgs {
@@ -166,13 +185,19 @@ function buildSectionRow(args: RowArgs): GridRow {
   const children: GridRow[] = [...byCode.entries()]
     .map(([codeId, codeItems]) => {
       const code = sortCodeById.get(codeId)
+      const cells = leafCells(codeItems, section, estimates)
+      const rate = cells[MODEL].costPerGsf
       return {
         key: `ug:${section.useGroupId}/${groupBy}:${codeId || 'none'}`,
         level: 1,
         kind: 'leaf' as const,
         label: code ? code.key : 'Unclassified',
         description: code ? code.description : null,
-        cells: leafCells(codeItems, section, estimates),
+        cells,
+        useGroupId: section.useGroupId,
+        gsf: null,
+        // Without a GSF there is no total yet, which is a blank rather than a $0.
+        total: rate != null && section.gsf != null ? rate * section.gsf : null,
       }
     })
     .sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }))
@@ -185,6 +210,11 @@ function buildSectionRow(args: RowArgs): GridRow {
     // The use group names itself; there's no one benchmark behind the row to credit.
     description: null,
     cells: summarize(children, columnKeys),
+    useGroupId: section.useGroupId,
+    gsf: section.gsf,
+    // Summed from the rows beneath so the column foots. It equals the section's own
+    // rate × GSF, because every row in the section shares that GSF.
+    total: sumPresent(children.map((child) => child.total)),
     children,
   }
 }
@@ -238,12 +268,13 @@ function leafCells(
 function summarize(children: GridRow[], columnKeys: string[]): Record<string, GridCell> {
   const cells: Record<string, GridCell> = {}
   for (const key of columnKeys) {
-    const values = children
-      .map((child) => child.cells[key]?.costPerGsf)
-      .filter((v): v is number => v != null)
-    cells[key] = {
-      costPerGsf: values.length ? values.reduce((sum, v) => sum + v, 0) : null,
-    }
+    cells[key] = { costPerGsf: sumPresent(children.map((child) => child.cells[key]?.costPerGsf)) }
   }
   return cells
+}
+
+/** The sum of the values that exist, or null when none do. */
+function sumPresent(values: (number | null | undefined)[]): number | null {
+  const present = values.filter((v): v is number => v != null)
+  return present.length ? present.reduce((sum, v) => sum + v, 0) : null
 }

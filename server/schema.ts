@@ -1,4 +1,4 @@
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 // Single source of truth for the DB shape AND the row types.
 // Add the tables you need, then run `npm run db:push` to sync the database.
@@ -102,12 +102,12 @@ export const lineItems = sqliteTable('line_items', {
 //
 // A cost model is the artifact the estimator builds: a name, the benchmarked
 // estimates pulled in for comparison, and a grouping config. Everything numeric
-// (Cost/GSF, averages) is DERIVED at read time from the seeded catalog + these rows
+// (Cost/GSF, averages, totals) is DERIVED at read time from the seeded catalog + these rows
 // — never stored — so the numbers are stable and reproducible. The derivation lives
 // in server/costModel.ts.
 //
 // This is a starting point, not a finished model: add the columns and tables the
-// rest of the feature needs (per-use-group GSF, cell overrides, custom rows, …).
+// rest of the feature needs (cell overrides, custom rows, …).
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The cost model itself. `groupBy` is the sort field applied BELOW the use group
@@ -134,6 +134,24 @@ export const costModelEstimates = sqliteTable('cost_model_estimates', {
     .references(() => benchmarkedEstimates.id),
 })
 
+// The estimator's choices about each use group: whether the model covers it, and how
+// much of it the new project has. No row means "covered, GSF not set yet", so a new
+// model starts with every use group. Leaving one out keeps its GSF for if it returns.
+export const costModelUseGroups = sqliteTable(
+  'cost_model_use_groups',
+  {
+    costModelId: integer('cost_model_id')
+      .notNull()
+      .references(() => costModels.id),
+    useGroupId: integer('use_group_id')
+      .notNull()
+      .references(() => useGroups.id),
+    included: integer('included', { mode: 'boolean' }).notNull().default(true),
+    gsf: integer('gsf'),
+  },
+  (t) => [primaryKey({ columns: [t.costModelId, t.useGroupId] })],
+)
+
 export type UseGroup = typeof useGroups.$inferSelect
 export type SortField = typeof sortFields.$inferSelect
 export type SortCode = typeof sortCodes.$inferSelect
@@ -142,3 +160,4 @@ export type UseGroupInstance = typeof useGroupInstances.$inferSelect
 export type LineItem = typeof lineItems.$inferSelect
 export type CostModel = typeof costModels.$inferSelect
 export type CostModelEstimate = typeof costModelEstimates.$inferSelect
+export type CostModelUseGroup = typeof costModelUseGroups.$inferSelect

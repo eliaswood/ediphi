@@ -78,3 +78,23 @@ body {
 .cm-group-0 .cm-col-model {
   background: hsl(220 14% 96%);
 }
+
+/* A use group's GSF: outlined like an input, dashed until it has a value. */
+.cm-gsf-field {
+  display: inline-block;
+  width: 100%;
+  padding: 0 6px;
+  border: 1px solid hsl(220 13% 80%);
+  border-radius: 4px;
+  background: var(--color-background);
+  line-height: 22px;
+  cursor: text;
+}
+.cm-gsf-field:hover {
+  border-color: var(--color-ring);
+}
+.cm-gsf-empty {
+  border-style: dashed;
+  font-weight: 400;
+  color: var(--color-muted-foreground);
+}
