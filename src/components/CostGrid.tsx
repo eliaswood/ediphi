@@ -4,6 +4,7 @@ import {
   AllCommunityModule,
   ModuleRegistry,
   themeQuartz,
+  type CellEditingStartedEvent,
   type CellEditRequestEvent,
   type CellFocusedEvent,
   type CellKeyDownEvent,
@@ -50,6 +51,7 @@ interface FlatRow {
   total: number | null
   totalEdit?: CellEdit
   custom?: boolean
+  savedValues?: number
 }
 
 // Column ids match the keys the server stores overrides under: a benchmark's id, 'model'
@@ -97,7 +99,8 @@ function valueColumn(colId: string, isModel: boolean): ColDef<FlatRow> {
       const edit = editIn(p.data, colId)
       if (edit)
         return `Overridden, was ${edit.original == null ? 'blank' : format(edit.original)}. ${edit.reason ?? 'No reason given.'}`
-      if (colId === MODEL && p.data?.totalEdit) return 'Worked back from the overridden Total.'
+      if (colId === MODEL && p.data?.cells[MODEL]?.fromTotal)
+        return 'Worked back from the overridden Total.'
       return null
     },
   }
@@ -138,8 +141,8 @@ export function CostGrid({
     })
 
   const deleteRow = (row: FlatRow) => {
-    const hasValues = !!row.totalEdit || Object.values(row.cells).some((c) => c.edit)
-    if (!hasValues || window.confirm('Delete this row and the values typed into it?'))
+    // Counted by the server: some may belong to a benchmark that isn't on screen any more.
+    if (!row.savedValues || window.confirm('Delete this row and the values typed into it?'))
       onDeleteRow(row.key)
   }
 
@@ -229,6 +232,13 @@ export function CostGrid({
     ]
   }, [grid.columns, grid.name])
 
+  // What each cell held when its editor opened. An earlier save can land while a cell is
+  // open (type a Cost/GSF, Tab to Total) and change the value underneath it.
+  const openedWith = useRef(new Map<string, number | null>())
+  const onCellEditingStarted = (e: CellEditingStartedEvent<FlatRow>) => {
+    if (e.data) openedWith.current.set(`${e.data.key}|${e.column.getColId()}`, e.value ?? null)
+  }
+
   // The grid never edits its own rows (readOnlyEdit): it asks, and the saved value comes
   // back with the re-derived grid. A rejected edit therefore leaves the old number.
   const onCellEditRequest = (e: CellEditRequestEvent<FlatRow>) => {
@@ -240,7 +250,8 @@ export function CostGrid({
     }
     // Opening a cell and leaving it alone isn't an override, nor is clearing one that
     // was never overridden.
-    if (text === formatFor(colId)(e.oldValue) || (!text && !editIn(e.data, colId))) return
+    const opened = openedWith.current.get(`${e.data.key}|${colId}`)
+    if (text === formatFor(colId)(opened) || (!text && !editIn(e.data, colId))) return
     onValueChange(e.data.key, colId, text)
   }
 
@@ -280,6 +291,7 @@ export function CostGrid({
           onCellFocused={onCellFocused}
           animateRows={false}
           readOnlyEdit
+          onCellEditingStarted={onCellEditingStarted}
           onCellEditRequest={onCellEditRequest}
           stopEditingWhenCellsLoseFocus
           // A row can change in ways its values don't show, such as gaining a reason.
@@ -454,6 +466,7 @@ function flatten(rows: GridRow[], collapsed: Set<string>): FlatRow[] {
       total: row.total,
       totalEdit: row.totalEdit,
       custom: row.custom,
+      savedValues: row.savedValues,
     })
     if (!isCollapsed) row.children?.forEach(walk)
   }

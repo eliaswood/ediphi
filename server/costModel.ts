@@ -300,25 +300,27 @@ function buildCodeRows(args: RowArgs, leaves: Leaf[], depth: number, parentKey: 
 function priceLeaf(
   leaf: Leaf,
   { section, estimates, overrides }: RowArgs,
-): Pick<GridRow, 'cells' | 'total' | 'totalEdit' | 'custom'> {
+): Pick<GridRow, 'cells' | 'total' | 'totalEdit' | 'custom' | 'savedValues'> {
   const typed = overrides.get(leaf.key)
   const cells = leafCells(leaf.items, section, estimates, typed)
-  const custom = leaf.custom || undefined
+  const added = leaf.custom ? { custom: true, savedValues: typed?.size ?? 0 } : {}
   // Without a GSF there is no total yet, which is a blank rather than a $0.
   const totalFor = (rate: number | null) =>
     rate != null && section.gsf != null ? rate * section.gsf : null
 
   const typedTotal = typed?.get(TOTAL)
-  if (!typedTotal) return { cells, total: totalFor(cells[MODEL].costPerGsf), custom }
+  if (!typedTotal) return { cells, total: totalFor(cells[MODEL].costPerGsf), ...added }
 
-  // A typed Total stands on its own, and the Cost/GSF is whatever it works out to.
+  // A typed Total stands on its own, and the Cost/GSF is whatever it works out to. With no
+  // GSF to divide by, the average stays: blanking it would lower the rows above.
   const original = totalFor(cells[MODEL].costPerGsf)
-  cells[MODEL] = { costPerGsf: section.gsf != null ? typedTotal.value / section.gsf : null }
+  if (section.gsf != null)
+    cells[MODEL] = { costPerGsf: typedTotal.value / section.gsf, fromTotal: true }
   return {
     cells,
     total: typedTotal.value,
     totalEdit: { original, reason: typedTotal.reason },
-    custom,
+    ...added,
   }
 }
 

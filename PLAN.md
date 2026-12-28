@@ -8,8 +8,8 @@ Requirements come from `pm_notes/product_brief.md`; update this file as each tas
 | #   | Task                                                 | Status                                                        | Depends on |
 | --- | ---------------------------------------------------- | ------------------------------------------------------------- | ---------- |
 | 1   | Check and fix the grid's existing numbers            | Done                                                          |            |
-| 2   | Choose use groups, set GSF, derive Total             | In review: [PR 2](https://github.com/eliaswood/ediphi/pull/2) |            |
-| 3   | Group more than one level deep (e.g. UF1 > MF1)      | In review: [PR 3](https://github.com/eliaswood/ediphi/pull/3) |            |
+| 2   | Choose use groups, set GSF, derive Total             | Done: [PR 2](https://github.com/eliaswood/ediphi/pull/2)      |            |
+| 3   | Group more than one level deep (e.g. UF1 > MF1)      | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) |            |
 | 4   | Override model and benchmark cells                   | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3          |
 | 5   | Add and delete custom rows                           | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 3, 4       |
 | 6   | Footer summaries                                     | In review: [PR 4](https://github.com/eliaswood/ediphi/pull/4) | 2, 4, 5    |

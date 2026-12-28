@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { buildGrid, type BuildGridInput } from './costModel'
-import { parseRowKey, validGrouping } from './grouping'
+import { canAddRow, parseRowKey, validGrouping } from './grouping'
 import type { GridRow } from '../shared/types'
 
 // Runs the derivation over the real seed catalog and checks it against totals worked
@@ -327,6 +327,10 @@ test('an overridden Total works back to a Cost/GSF and survives a missing GSF', 
   assert.equal(leavesOf(noGsf.rows).find((r) => r.key === before.key)!.total, 500_000)
   assert.equal(noGsf.summary.total, 500_000)
   assert.equal(noGsf.summary.costPerGsf.model, null)
+  // With no GSF to divide by, the average stays and the use group's Cost/GSF holds.
+  const apartments = (g: typeof noGsf) => g.rows.find((r) => r.label === 'Apartments')!
+  const untouched = buildGrid(inputFor([1, 2], 'uf1'))
+  assert.deepEqual(apartments(noGsf).cells.model, apartments(untouched).cells.model)
   // One typed Total doesn't price the rest of its use group.
   assert.ok(noGsf.summary.incomplete.includes('Apartments'))
 })
@@ -379,6 +383,11 @@ test('a custom row starts blank and counts once it has a value', () => {
   assert.deepEqual([row.cells.model.costPerGsf, row.total], [null, null])
   assert.equal(blank.summary.total, before.summary.total)
 
+  // Values for a benchmark no longer in the model still count: deleting the row loses them.
+  const offScreen = buildGrid({ ...base, customRows, overrides: [override(rowKey, '3', 5)] })
+  const savedOn = (g: typeof blank) => leavesOf(g.rows).find((r) => r.key === rowKey)!.savedValues
+  assert.deepEqual([savedOn(blank), savedOn(offScreen)], [0, 1])
+
   const filled = buildGrid({ ...base, customRows, overrides: [override(rowKey, 'model', 3)] })
   assertClose(filled.summary.total, before.summary.total! + 3 * GSF, 1e-4)
 })
@@ -420,4 +429,22 @@ test('row keys only parse as a full path in their own grouping', () => {
   })
   for (const bad of ['ug:1', 'ug:1/uf1:a', 'ug:1/mf1:a/uf1:b', 'x/uf1:a/mf1:b', 'ug:1/uf1:/mf1:b'])
     assert.equal(parseRowKey(bad, ['uf1', 'mf1']), null)
+})
+
+test('a custom row can join an Unclassified group, but only one that exists', () => {
+  const fields = new Map([
+    ['a', 'uf1'],
+    ['b', 'mf1'],
+  ])
+  const existing = new Set(['ug:1', 'ug:1/uf1:none', 'ug:2'])
+  const can = (key: string) => canAddRow(key, ['uf1', 'mf1'], existing, fields)
+  assert.ok(can('ug:1/uf1:a/mf1:b'))
+  assert.ok(can('ug:1/uf1:none/mf1:b'))
+  for (const bad of [
+    'ug:2/uf1:none/mf1:b',
+    'ug:1/uf1:a/mf1:none',
+    'ug:1/uf1:b/mf1:a',
+    'ug:9/uf1:a/mf1:b',
+  ])
+    assert.equal(can(bad), false)
 })

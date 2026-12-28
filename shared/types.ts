@@ -67,6 +67,8 @@ export interface GridCell {
   edit?: CellEdit
   /** The benchmark doesn't have this use group, so there's no Cost/GSF to give it. */
   absent?: boolean
+  /** Worked back from a typed Total rather than averaged. */
+  fromTotal?: boolean
 }
 
 /** What an override replaced, and why. */
@@ -117,6 +119,8 @@ export interface GridRow {
   totalEdit?: CellEdit
   /** Added by the estimator, with no benchmark behind it. */
   custom?: boolean
+  /** Custom rows: values saved on it, including for benchmarks since taken out of the model. */
+  savedValues?: number
   children?: GridRow[]
 }
 

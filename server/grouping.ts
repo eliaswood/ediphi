@@ -46,3 +46,23 @@ export function parseRowKey(
   }
   return { useGroupId: Number(useGroupId), codeIds }
 }
+
+/**
+ * Whether a custom row can go at this path. Each level needs a sort code from its own field,
+ * except that a row can join an "Unclassified" group that's already in the grid.
+ */
+export function canAddRow(
+  key: string,
+  groupBy: SortFieldKey[],
+  existingKeys: Set<string>,
+  fieldByCode: Map<string, string>,
+): boolean {
+  const path = parseRowKey(key, groupBy)
+  if (!path || !existingKeys.has(`ug:${path.useGroupId}`)) return false
+  const parts = key.split('/')
+  return path.codeIds.every((id, i) =>
+    id
+      ? fieldByCode.get(id) === groupBy[i]
+      : i < groupBy.length - 1 && existingKeys.has(parts.slice(0, i + 2).join('/')),
+  )
+}

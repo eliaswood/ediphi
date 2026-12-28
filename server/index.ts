@@ -7,7 +7,7 @@ import { and, eq, inArray } from 'drizzle-orm'
 import { db } from './db'
 import * as s from './schema'
 import { buildGrid } from './costModel'
-import { formatGrouping, parseRowKey, validGrouping, type SortFieldKey } from './grouping'
+import { canAddRow, formatGrouping, validGrouping, type SortFieldKey } from './grouping'
 import type { BenchmarkSummary, CostModelGrid, CostModelSummary, GridRow } from '../shared/types'
 
 const app = new Hono()
@@ -264,25 +264,20 @@ app.post('/api/cost-models/:id/custom-rows', async (c) => {
   if (!grid) return c.json({ error: 'not found' }, 404)
 
   const groupBy = grid.groupBy as SortFieldKey[]
-  const path = typeof rowKey === 'string' ? parseRowKey(rowKey, groupBy) : null
-  const codes = new Map(
+  const existingKeys = new Set(allRows(grid.rows).map((r) => r.key))
+  const fieldByCode = new Map(
     db
       .select()
       .from(s.sortCodes)
       .all()
       .map((code) => [code.id, code.sortFieldId]),
   )
-  if (
-    !path ||
-    !grid.rows.some((r) => r.useGroupId === path.useGroupId) ||
-    !path.codeIds.every((id, i) => codes.get(id) === groupBy[i])
-  )
+  if (typeof rowKey !== 'string' || !canAddRow(rowKey, groupBy, existingKeys, fieldByCode))
     return c.json({ error: 'pick a sort code for every level' }, 400)
-  if (leafRows(grid.rows).some((r) => r.key === rowKey))
-    return c.json({ error: 'that row is already in the table' }, 409)
+  if (existingKeys.has(rowKey)) return c.json({ error: 'that row is already in the table' }, 409)
 
   db.insert(s.costModelCustomRows)
-    .values({ costModelId, grouping: formatGrouping(groupBy), rowKey: rowKey as string })
+    .values({ costModelId, grouping: formatGrouping(groupBy), rowKey })
     .onConflictDoNothing()
     .run()
   return respondWithGrid(c, costModelId)
@@ -307,8 +302,9 @@ app.delete('/api/cost-models/:id/custom-rows', (c) => {
   return respondWithGrid(c, costModelId)
 })
 
-const leafRows = (rows: GridRow[]): GridRow[] =>
-  rows.flatMap((row) => (row.kind === 'leaf' ? [row] : leafRows(row.children ?? [])))
+const allRows = (rows: GridRow[]): GridRow[] =>
+  rows.flatMap((row) => [row, ...allRows(row.children ?? [])])
+const leafRows = (rows: GridRow[]) => allRows(rows).filter((row) => row.kind === 'leaf')
 
 /**
  * Loads everything one cost model needs and derives its grid. Every read AND write
