@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { buildGrid, type BuildGridInput } from './costModel'
+import { validGrouping } from './grouping'
+import type { GridRow } from '../shared/types'
 
 // Runs the derivation over the real seed catalog and checks it against totals worked
 // out independently here, straight from the JSON: dollars ÷ square feet.
@@ -217,4 +219,47 @@ test('a use group no benchmark carries still gets a row, with no Total', () => {
   assert.deepEqual(retail.children, [])
   // The same holds before any benchmark is picked at all.
   assert.equal(buildGrid(inputFor([], 'uf1')).rows.length, seed.use_groups.length)
+})
+
+test('nested grouping keeps every total and adds up at every level', () => {
+  const ids = [1, 2, 3, 4, 5]
+  const modelUseGroups = seed.use_groups.map((u: any) => ({
+    useGroupId: u.id,
+    included: true,
+    gsf: 40_000,
+  }))
+  const flat = buildGrid(inputFor(ids, 'uf1', modelUseGroups))
+  const nested = buildGrid(inputFor(ids, 'uf1,mf1,bid_package', modelUseGroups))
+  assert.deepEqual(nested.groupBy, ['uf1', 'mf1', 'bid_package'])
+
+  const keys = new Set<string>()
+  const check = (row: GridRow) => {
+    assert.ok(!keys.has(row.key), `duplicate row ${row.key}`)
+    keys.add(row.key)
+    assert.equal(row.kind, row.level === 3 ? 'leaf' : 'group')
+    if (!row.children) return
+    for (const col of [...ids, 'model']) {
+      const rates = row.children.map((c) => c.cells[col].costPerGsf).filter((r) => r != null)
+      const sum = rates.length ? rates.reduce((a, b) => a + b, 0) : null
+      assertClose(row.cells[col].costPerGsf, sum, TOLERANCE)
+    }
+    row.children.forEach(check)
+  }
+  nested.rows.forEach(check)
+
+  // Splitting UF1 rows further must not change what they say.
+  nested.rows.forEach((section, i) => {
+    assertClose(section.total, flat.rows[i].total, 1e-4)
+    section.children!.forEach((row, j) => {
+      const same = flat.rows[i].children![j]
+      assert.equal(row.key, same.key)
+      assertClose(row.total, same.total, 1e-4)
+    })
+  })
+})
+
+test('a grouping must be different, known sort fields', () => {
+  assert.deepEqual(validGrouping(['uf1', 'mf1']), ['uf1', 'mf1'])
+  for (const bad of [[], ['uf1', 'uf1'], ['nope'], ['toString'], 'uf1', null, [1]])
+    assert.equal(validGrouping(bad), null)
 })

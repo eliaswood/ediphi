@@ -55,6 +55,7 @@ src/               React SPA
 server/            Hono API
   index.ts         Routes
   costModel.ts     Cost-model derivation: stored rows + catalog → the grid
+  grouping.ts      Parses and validates a model's grouping
   db.ts            Drizzle connection + first-run seed
   schema.ts        Table definitions (source of truth for shape AND types)
   seed.ts          Loads the benchmark catalog from seed_data.json into SQLite
@@ -90,8 +91,8 @@ as a runway, not a reference: keep it, rework it, or throw it away.
   cost model is expressed in. The catalog prices a level below that, against use group
   instances, so `buildGrid` rolls every instance of a use group within one benchmark up
   into that benchmark's single figure for it.
-- **Grouping control** — one sort field, chosen in the toolbar from the `sort_fields`
-  catalog, applied below the grid's top level.
+- **Grouping control** — `src/components/GroupingPicker.tsx` nests up to three sort fields
+  below the use group, in any order ("UF1 > MF1"). Every level sums the rows beneath it.
 - **Server-side derivation** — `server/costModel.ts` turns the stored cost-model rows
   plus the seeded catalog into that grid. It's a pure function of its inputs, and every
   number in it (Cost/GSF, the model's average) is derived on read rather than stored.
@@ -106,8 +107,7 @@ as a runway, not a reference: keep it, rework it, or throw it away.
 The grid's Cost/GSF, averages and Totals are tested in `server/costModel.test.ts` against
 figures worked out independently from `seed_data.json`.
 
-The rest of the Acceptance Criteria isn't built: grouping more than one level deep, cell
-overrides, footer summaries, and custom rows.
+The rest of the Acceptance Criteria isn't built: cell overrides, footer summaries, and custom rows.
 
 ## Where to start
 

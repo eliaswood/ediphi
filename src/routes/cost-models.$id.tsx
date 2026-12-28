@@ -1,20 +1,14 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ChevronRight, Layers, X } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
 import { api, type Catalog } from '../lib/api'
 import type { BenchmarkSummary, CostModelGrid } from '../../shared/types'
 import { CostGrid } from '../components/CostGrid'
+import { GroupingPicker } from '../components/GroupingPicker'
 import { BenchmarkToggles } from '../components/BenchmarkToggles'
 import { UseGroupPicker } from '../components/UseGroupPicker'
 import { parseGsf } from '../lib/utils'
 import { Input } from '../components/ui/input'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../components/ui/select'
 
 export const Route = createFileRoute('/cost-models/$id')({
   component: Workspace,
@@ -80,28 +74,11 @@ function Workspace() {
 
         <div className="mx-1 h-5 w-px shrink-0 bg-[var(--color-border)]" />
 
-        {/* Use Group is always the top level of a cost model; the estimator chooses
-            what sits under it. The brief wants several levels here eventually. */}
-        <div className="flex shrink-0 items-center gap-1.5 text-sm whitespace-nowrap text-[var(--color-muted-foreground)]">
-          <Layers className="h-4 w-4" />
-          Use Group
-          <ChevronRight className="h-3.5 w-3.5" />
-        </div>
-        <Select
-          value={grid.groupBy}
-          onValueChange={(groupBy) => save(() => api.patchModel(modelId, { groupBy }))}
-        >
-          <SelectTrigger className="w-56 shrink-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {catalog.sortFields.map((f) => (
-              <SelectItem key={f.key} value={f.key}>
-                {f.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <GroupingPicker
+          sortFields={catalog.sortFields}
+          groupBy={grid.groupBy}
+          onChange={(groupBy) => save(() => api.patchModel(modelId, { groupBy }))}
+        />
 
         <div className="mx-1 h-5 w-px shrink-0 bg-[var(--color-border)]" />
 

@@ -7,6 +7,7 @@ import { and, eq, inArray } from 'drizzle-orm'
 import { db } from './db'
 import * as s from './schema'
 import { buildGrid } from './costModel'
+import { formatGrouping, validGrouping } from './grouping'
 import type { BenchmarkSummary, CostModelGrid, CostModelSummary } from '../shared/types'
 
 const app = new Hono()
@@ -101,10 +102,14 @@ app.get('/api/cost-models/:id', (c) => respondWithGrid(c, Number(c.req.param('id
 
 app.patch('/api/cost-models/:id', async (c) => {
   const id = Number(c.req.param('id'))
-  const body = await c.req.json<{ name?: string; groupBy?: string }>()
+  const body = await c.req.json<{ name?: string; groupBy?: unknown }>()
   const patch: Partial<typeof s.costModels.$inferInsert> = {}
   if (body.name?.trim()) patch.name = body.name.trim()
-  if (body.groupBy) patch.groupBy = body.groupBy
+  if (body.groupBy !== undefined) {
+    const groupBy = validGrouping(body.groupBy)
+    if (!groupBy) return c.json({ error: 'grouping must be a list of different sort fields' }, 400)
+    patch.groupBy = formatGrouping(groupBy)
+  }
   if (Object.keys(patch).length)
     db.update(s.costModels).set(patch).where(eq(s.costModels.id, id)).run()
   return respondWithGrid(c, id)

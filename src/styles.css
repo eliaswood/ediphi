@@ -49,6 +49,12 @@ body {
   background: hsl(220 14% 96%);
 }
 
+/* Groups nested inside a section. */
+.cm-group-1 {
+  font-weight: 500;
+  background: hsl(220 14% 98.5%);
+}
+
 /* Drop-this-benchmark control in a column header: quiet until you go for it. */
 .cm-header-btn {
   display: inline-grid;

@@ -7,15 +7,7 @@
 // src/lib/utils.ts), so they still foot after being summed or multiplied by a GSF.
 
 import type { CostModelGrid, GridCell, GridColumn, GridRow, ModelUseGroup } from '../shared/types'
-
-/** Which line-item column carries the sort code for each sort field. */
-const FIELD_TO_CODE_COLUMN = {
-  uf1: 'uf1Id',
-  mf1: 'mf1Id',
-  bid_package: 'bidPackageId',
-} as const
-
-type SortFieldKey = keyof typeof FIELD_TO_CODE_COLUMN
+import { FIELD_TO_CODE_COLUMN, parseGrouping, type SortFieldKey } from './grouping'
 
 /** The cost model's own column. Benchmark columns are keyed by estimate id. */
 const MODEL = 'model'
@@ -74,9 +66,7 @@ interface UseGroupSection {
 
 export function buildGrid(input: BuildGridInput): CostModelGrid {
   const { costModel, estimates, useGroups, useGroupInstances, lineItems, sortCodeById } = input
-  const groupBy = (
-    costModel.groupBy in FIELD_TO_CODE_COLUMN ? costModel.groupBy : 'bid_package'
-  ) as SortFieldKey
+  const groupBy = parseGrouping(costModel.groupBy)
 
   const stored = new Map(input.modelUseGroups.map((m) => [m.useGroupId, m]))
   const modelUseGroups: ModelUseGroup[] = useGroups
@@ -161,7 +151,7 @@ export function buildGrid(input: BuildGridInput): CostModelGrid {
 interface RowArgs {
   section: UseGroupSection
   items: LineItemRow[]
-  groupBy: SortFieldKey
+  groupBy: SortFieldKey[]
   estimates: BuildGridInput['estimates']
   sortCodeById: BuildGridInput['sortCodeById']
   columnKeys: string[]
@@ -169,11 +159,32 @@ interface RowArgs {
 
 /** A use group's section row, and the sort-code rows beneath it. */
 function buildSectionRow(args: RowArgs): GridRow {
-  const { section, items, groupBy, estimates, sortCodeById, columnKeys } = args
-  const codeColumn = FIELD_TO_CODE_COLUMN[groupBy]
+  const { section, items, columnKeys } = args
+  const key = `ug:${section.useGroupId}`
+  return {
+    // The use group names itself; there's no one benchmark behind the row to credit.
+    ...groupRow(key, 0, section.label, null, buildCodeRows(args, items, 0, key), columnKeys),
+    useGroupId: section.useGroupId,
+    gsf: section.gsf,
+  }
+}
 
-  // Partition the use group's line items by the sort code they carry on the grouped
-  // field. Items with no code on that field land in one "Unclassified" row.
+/**
+ * The rows for one level of the grouping, and everything nested below it. A row's key is
+ * its path ("ug:1/uf1:…/mf1:…"), so one code under two parents makes two distinct rows.
+ */
+function buildCodeRows(
+  args: RowArgs,
+  items: LineItemRow[],
+  depth: number,
+  parentKey: string,
+): GridRow[] {
+  const { section, groupBy, estimates, sortCodeById, columnKeys } = args
+  const field = groupBy[depth]
+  const codeColumn = FIELD_TO_CODE_COLUMN[field]
+
+  // Partition by the sort code carried on this level's field. Items with no code on that
+  // field land in one "Unclassified" row.
   const byCode = new Map<string, LineItemRow[]>()
   for (const li of items) {
     const codeId = li[codeColumn] ?? ''
@@ -182,17 +193,29 @@ function buildSectionRow(args: RowArgs): GridRow {
     else byCode.set(codeId, [li])
   }
 
-  const children: GridRow[] = [...byCode.entries()]
-    .map(([codeId, codeItems]) => {
+  return [...byCode.entries()]
+    .map(([codeId, codeItems]): GridRow => {
       const code = sortCodeById.get(codeId)
+      const key = `${parentKey}/${field}:${codeId || 'none'}`
+      const label = code ? code.key : 'Unclassified'
+      const description = code ? code.description : null
+
+      if (depth < groupBy.length - 1) {
+        const children = buildCodeRows(args, codeItems, depth + 1, key)
+        return {
+          ...groupRow(key, depth + 1, label, description, children, columnKeys),
+          useGroupId: section.useGroupId,
+        }
+      }
+
       const cells = leafCells(codeItems, section, estimates)
       const rate = cells[MODEL].costPerGsf
       return {
-        key: `ug:${section.useGroupId}/${groupBy}:${codeId || 'none'}`,
-        level: 1,
-        kind: 'leaf' as const,
-        label: code ? code.key : 'Unclassified',
-        description: code ? code.description : null,
+        key,
+        level: depth + 1,
+        kind: 'leaf',
+        label,
+        description,
         cells,
         useGroupId: section.useGroupId,
         gsf: null,
@@ -201,19 +224,25 @@ function buildSectionRow(args: RowArgs): GridRow {
       }
     })
     .sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }))
+}
 
+/** A row that only sums the rows beneath it, so every level of the grid foots. */
+function groupRow(
+  key: string,
+  level: number,
+  label: string,
+  description: string | null,
+  children: GridRow[],
+  columnKeys: string[],
+): Omit<GridRow, 'useGroupId'> {
   return {
-    key: `ug:${section.useGroupId}`,
-    level: 0,
+    key,
+    level,
     kind: 'group',
-    label: section.label,
-    // The use group names itself; there's no one benchmark behind the row to credit.
-    description: null,
+    label,
+    description,
     cells: summarize(children, columnKeys),
-    useGroupId: section.useGroupId,
-    gsf: section.gsf,
-    // Summed from the rows beneath so the column foots. It equals the section's own
-    // rate × GSF, because every row in the section shares that GSF.
+    gsf: null,
     total: sumPresent(children.map((child) => child.total)),
     children,
   }
