@@ -71,8 +71,7 @@ const formatFor = (colId: string) => (colId === TOTAL ? fmtMoney : fmtRate)
 // definition. Widths are `initialWidth` for the same reason, so a resized column stays put.
 const defaultColDef: ColDef<FlatRow> = { suppressMovable: true, resizable: true, sortable: false }
 
-// Setting a headerClass replaces the one `rightAligned` brings, so it's repeated here.
-const MODEL_HEADER_CLASS = 'ag-right-aligned-header cm-head-model'
+const MODEL_HEADER_CLASS = 'cm-head-center cm-head-model'
 
 /** Group rows are shaded by depth, so nested groups stay distinct from their section. */
 const rowClassRules = {
@@ -86,8 +85,8 @@ function valueColumn(colId: string, isModel: boolean): ColDef<FlatRow> {
   const format = formatFor(colId)
   return {
     colId,
-    type: 'rightAligned',
-    cellClass: `ag-right-aligned-cell tabular-nums${isModel ? ' cm-col-model' : ''}`,
+    headerClass: 'cm-head-center',
+    cellClass: `cm-cell-center tabular-nums${isModel ? ' cm-col-model' : ''}`,
     cellClassRules: { 'cm-edited': (p) => !!editIn(p.data, colId) },
     cellDataType: false,
     // Only lowest-level rows take a value; everything above is their sum. A benchmark
@@ -217,8 +216,7 @@ export function CostGrid({
             headerClass: MODEL_HEADER_CLASS,
             headerTooltip:
               'The new project’s square footage for each use group. Type a number to set it.',
-            type: 'rightAligned',
-            cellClass: 'ag-right-aligned-cell tabular-nums cm-col-model',
+            cellClass: 'cm-cell-center tabular-nums cm-col-model',
             initialWidth: 110,
             minWidth: 100,
             // Square footage belongs to the use group, so only its row takes one. The Blank
@@ -302,6 +300,9 @@ export function CostGrid({
           onCellKeyDown={onCellKeyDown}
           onCellFocused={onCellFocused}
           animateRows={false}
+          // Where scrollbars overlay the page (the Mac default) AG Grid measures 0 and draws
+          // its own over Total's last digits. A set width reserves the space instead.
+          scrollbarWidth={16}
           readOnlyEdit
           onCellEditingStarted={onCellEditingStarted}
           onCellEditRequest={onCellEditRequest}
