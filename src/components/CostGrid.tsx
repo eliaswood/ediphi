@@ -302,6 +302,9 @@ export function CostGrid({
           onCellKeyDown={onCellKeyDown}
           onCellFocused={onCellFocused}
           animateRows={false}
+          // Where scrollbars overlay the page (the Mac default) AG Grid measures 0 and draws
+          // its own over Total's last digits. A set width reserves the space instead.
+          scrollbarWidth={16}
           readOnlyEdit
           onCellEditingStarted={onCellEditingStarted}
           onCellEditRequest={onCellEditRequest}
