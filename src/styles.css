@@ -116,6 +116,16 @@ body {
   justify-content: center;
 }
 
+/* Values, the field for editing them, and their column names share one center line. */
+.cm-cell-center,
+.cm-cell-center input {
+  text-align: center;
+}
+.cm-head-center .ag-header-cell-label {
+  justify-content: center;
+  text-align: center;
+}
+
 /* A use group's GSF: outlined like an input, fainter until it has a value. */
 .cm-gsf-field {
   display: inline-block;
